@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:">
+<title>机械模型预览</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1b3042;--sub:#51687c;--paper:#fff;--bg:#edf2f6;--hair:#d6e0e8;--accent:#12665f;--accent-soft:#e2f3ef;--grid:#dde5ea;--focus:#158478}
+body{margin:0;background:var(--bg);font:14px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header,.group,.bar,.line,.info,.slider,.views{display:flex;align-items:center}
+header,.line,.bar,.info{justify-content:space-between}
+header{background:var(--paper);padding:19px clamp(18px,3vw,48px);border-bottom:1px solid var(--hair);gap:12px}
+.group{gap:16px}.mark{width:42px;height:42px;flex:none;color:var(--accent)}
+h1,h2,p{margin:0}h1{font-size:clamp(19px,2.2vw,26px);letter-spacing:.035em;font-weight:650}
+h2{font-size:16px;font-weight:600}
+.code,.count,.small{font-size:12px;color:var(--sub)}.code{letter-spacing:.09em;font-weight:600}
+.header-note{color:var(--sub);font-size:13px;white-space:nowrap}
+main{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(275px,305px);max-width:1800px;margin:auto;padding:clamp(16px,2.5vw,38px)}
+section,aside{border:1px solid var(--hair);border-radius:16px;background:var(--paper);overflow:hidden;box-shadow:0 3px 10px #1e395305}
+section{display:flex;flex-direction:column;min-width:0}
+.bar{gap:12px;padding:16px 22px;flex-wrap:wrap;border-bottom:1px solid var(--hair)}
+.views{gap:2px;background:var(--bg);padding:3px;border-radius:9px}
+button{font:inherit;color:inherit;cursor:pointer;padding:8px 14px;border:0;background:none;border-radius:7px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button:hover{background:var(--bg)}button:disabled{cursor:default;opacity:.4}
+.views button{color:var(--sub);font-size:13px;padding:6px 13px}
+.views button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #1a273320;color:var(--ink);font-weight:600}
+.stage{position:relative;flex:1;min-height:clamp(390px,58vh,850px);background-color:var(--bg);background-image:radial-gradient(circle,var(--grid) 1px,transparent 1.2px);background-size:20px 20px}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas.drag{cursor:grabbing}
+.hint,.badge{position:absolute;pointer-events:none;color:var(--sub);font-size:12px;background:color-mix(in srgb,var(--paper) 85%,transparent);padding:5px 10px;border-radius:6px}
+.hint{bottom:16px;right:18px}.badge{top:16px;left:18px}
+.info{flex-wrap:wrap;gap:8px;padding:15px 22px;border-top:1px solid var(--hair)}
+.info strong{font-size:15px;font-weight:600}.slider{gap:12px;flex:1;max-width:420px;min-width:200px}
+input[type=range]{accent-color:var(--accent);min-width:85px;flex:1}
+output{min-width:37px;text-align:right;color:var(--accent);font-weight:600}
+#zoom{gap:7px;font-size:13px;color:var(--sub)}
+#zoom button{padding:3px 10px;color:var(--ink);border:1px solid var(--hair);font-size:16px;min-width:36px}
+aside{display:flex;flex-direction:column}
+aside .line{padding:20px 20px 12px}
+#parts{padding:0 10px 16px}
+.part{display:grid;grid-template-columns:30px 1fr auto;width:100%;align-items:center;text-align:left;column-gap:10px;padding:12px 11px;margin-bottom:4px;border-radius:9px}
+.part[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.part b{font-size:14px;font-weight:600;display:block;overflow-wrap:anywhere}
+.part small{display:block;font-size:12px;color:var(--sub);overflow-wrap:anywhere}.swatch{border-radius:6px;box-shadow:0 0 0 1px #12293b20 inset;height:22px;width:22px;justify-self:center}
+.all .swatch{display:grid;grid-template-columns:1fr 1fr;gap:2px;box-shadow:none}.swatch i{border-radius:3px}
+td{text-align:left}.explain{padding:17px 21px;border-top:1px solid var(--hair);margin-top:auto}
+#detail{color:var(--sub);margin-top:4px;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+#active{font-weight:600;font-size:15px}
+#reset{padding:6px 10px;color:var(--accent);font-size:13px}
+.name{font-weight:600;letter-spacing:.03em}
+#partline{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:14px}.stage{min-height:clamp(350px,56vh,600px)}#parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px}.part{margin:0}.bar,.info{padding:12px 16px}.header-note{font-size:12px}}
+@media(max-width:520px){header{padding:14px}.mark{width:32px;height:32px}.header-note{max-width:85px;white-space:normal;text-align:right;font-size:11px}main{padding:10px}.bar{gap:4px;padding:9px}.views button{padding:6px 9px}.info{padding:12px}#parts{grid-template-columns:1fr 1fr}.part{padding:9px 8px;grid-template-columns:21px 1fr;column-gap:6px}.part .count{grid-column:2}.swatch{width:18px;height:18px}.part b{font-size:13px}.hint{font-size:11px;right:9px;bottom:9px}.stage{min-height:370px}.badge{left:8px;top:8px}.slider{min-width:185px;gap:7px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e0e9ef;--sub:#aec1d1;--paper:#172432;--bg:#101b27;--hair:#304458;--accent:#75dac4;--accent-soft:#1e403f;--grid:#243345;--focus:#73d5c0}}
+</style></head>
+<body>
+<header><div class="group">
+<svg class="mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14zM5 14l19 11 19-11M24 25v20"/><path d="m14.5 8.5 19 11v10l-9.5 5.6-9.5-5.6v-10l19-11"/></svg>
+<div><div id="code" class="code"></div><h1 id="title"></h1></div></div><div class="header-note" id="status"></div></header>
+<main>
+<section aria-label="三维模型">
+<div class="bar"><div class="views" role="group" aria-label="选择视角">
+<button id="iso" aria-pressed="true">轴测</button><button id="face" aria-pressed="false">正视</button><button id="side" aria-pressed="false">侧视</button><button id="top" aria-pressed="false">俯视</button></div>
+<button id="reset">恢复视图</button></div>
+<div class="stage" id="stage">
+<canvas id="model" aria-label="可旋转的实际零件网格，选择右侧零件可单独查看"></canvas>
+<div class="badge" id="badge"></div><div class="hint">拖动旋转 · 滚轮缩放</div></div>
+<div class="info"><label class="slider" id="exploder"><strong>分解</strong><input type="range" min="0" max="100" value="34" id="explode"><output id="pct" for="explode">34%</output></label>
+<div id="partline" hidden></div><div id="zoom" class="group"><button id="minus" aria-label="缩小">−</button><span id="factor">100%</span><button id="plus" aria-label="放大">+</button></div></div>
+</section>
+<aside><div class="line"><h2>零件明细</h2><span id="totals" class="small"></span></div>
+<div id="parts"></div><div class="explain" aria-live="polite"><div id="active"></div><p id="detail"></p></div></aside>
+</main>
+<script type="application/json" id="data">__GEOMETRY__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const put=(id,v)=>{el(id).textContent=v};
+const job=JSON.parse(el("data").textContent),cnv=el("model"),ctx=cnv.getContext("2d");
+__RENDERER__
+const parts=decodeParts(job);
+const initial=job.items.length?"":job.parts[0].id;
+let selection=initial,yaw=.62,elevation=.52,scale=1,amount=.34,drag=null,scheduled=false,fast=false,settle;
+const qty=job.items.length||job.parts.length;
+const exploded=job.items.some(i=>i.explode.some(v=>v!==0));
+document.title=job.code+" · "+job.title;
+put("code",job.code+(job.revision?"  /  REV "+job.revision:""));
+put("title",job.title);
+put("status",(job.demo?"演示模型　":"")+"单位 mm");
+put("totals",parts.size+" 种 · "+qty+" 件");
+const actions=new Map();
+function row(id,label,number,col,count){
+ const b=document.createElement("button"); b.className="part"+(id?"":" all");
+ const chip=document.createElement("span");chip.className="swatch";
+ if(col)chip.style.background=col;
+ else for(const p of job.parts.slice(0,4)){let i=document.createElement("i");i.style.background=p.color;chip.append(i)}
+ const txt=document.createElement("span"),title=document.createElement("b"),num=document.createElement("small");
+ title.textContent=label;num.textContent=number;txt.append(title,num);
+ const n=document.createElement("span");n.textContent=count;n.className="count";
+ b.append(chip,txt,n);b.onclick=()=>{selection=id;scale=1;refresh()};
+ el("parts").append(b);actions.set(id,b);
+}
+if(job.items.length)row("","完整装配",job.code,null,qty+" 件");
+for(const p of job.parts)row(p.id,p.name,p.id,p.color,"× "+p.count);
+function refresh(){
+ const p=parts.get(selection);
+ for(const [id,b] of actions)b.setAttribute("aria-pressed",String(id===selection));
+ const multi=!p && exploded;
+ el("exploder").hidden=!multi;el("partline").hidden=multi;
+ put("partline",p?p.details:"装配状态");
+ put("badge",p?p.id+"　"+p.name:(amount>0 && multi?"分解视图":"装配视图"));
+ put("active",p?p.name+"　"+p.kind:job.title);
+ put("detail",p?p.details+"  ·  单件体积 "+p.volume+" cm³":"选择零件名称可单独查看。分解仅改变显示位置，原始装配尺寸不变。");
+ put("pct",Math.round(100*amount)+"%");put("factor",Math.round(100*scale)+"%");
+ queue(false);
+}
+function queue(low){
+ fast=low;
+ if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;draw(fast)})}
+ if(low){clearTimeout(settle);settle=setTimeout(()=>queue(false),160)}
+}
+function camera(id,a,b){
+ yaw=a;elevation=b;
+ for(const n of ["iso","face","side","top"])el(n).setAttribute("aria-pressed",String(n===id));
+ queue(false)
+}
+el("iso").onclick=()=>camera("iso",.62,.52);
+el("face").onclick=()=>camera("face",0,Math.PI/2);
+el("side").onclick=()=>camera("side",-Math.PI/2,0);
+el("top").onclick=()=>camera("top",Math.PI,0);
+el("reset").onclick=()=>{scale=1;amount=0;el("explode").value=0;selection=initial;camera("iso",.62,.52);refresh()};
+el("explode").oninput=e=>{amount=Number(e.target.value)/100;put("pct",e.target.value+"%");put("badge",amount?"分解视图":"装配视图");queue(true)};
+function zoom(mult){scale=Math.max(.35,Math.min(5,scale*mult));put("factor",Math.round(scale*100)+"%");queue(true)}
+el("minus").onclick=()=>zoom(1/1.18);el("plus").onclick=()=>zoom(1.18);
+cnv.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0012))},{passive:false});
+cnv.onpointerdown=e=>{cnv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,elevation];cnv.classList.add("drag")};
+cnv.onpointermove=e=>{if(!drag)return;camera("",drag[2]+(drag[0]-e.clientX)*.009,drag[3]+(e.clientY-drag[1])*.009);queue(true)};
+cnv.onpointerup=cnv.onpointercancel=()=>{drag=null;cnv.classList.remove("drag");queue(false)};
+function draw(low){
+ const unit=Math.min(low?1:2.1,(low?780:1780)/Math.max(1,cnv.clientWidth,cnv.clientHeight));
+ const W=cnv.width=Math.max(1,Math.round(cnv.clientWidth*unit)),H=cnv.height=Math.max(1,Math.round(cnv.clientHeight*unit));
+ const pixels=renderMesh(job,parts,{selection,amount,yaw,elevation,scale,low,W,H,unit});
+ ctx.putImageData(new ImageData(pixels,W,H),0,0);
+}
+new ResizeObserver(()=>queue(false)).observe(el("stage"));
+refresh();
+</script></body></html>

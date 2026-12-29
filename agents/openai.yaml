@@ -1,0 +1,4 @@
+interface:
+  display_name: "SOLIDWORKS 机械建模与出图"
+  short_description: "按尺寸建立三维零件与装配，批量导出工程图和 STEP、STL 并核查"
+  default_prompt: "使用 $solidworks-cad 按给定尺寸建立机械模型，生成工程图并导出可用格式和校核记录。"

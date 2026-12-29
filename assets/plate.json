@@ -1,0 +1,9 @@
+{
+  "project":"PL-200","title":"安装板示例","units":"mm","demo":true,
+  "revision":"A","projection":"first",
+  "standards":["GB/T 14665-2012","GB/T 14689-2008","GB/T 4458.4-2003"],
+  "parts":[
+    {"id":"PL-201","name":"四孔安装板","type":"plate","size":[180,100,12],
+     "holes":[[-70,-30,12],[70,-30,12],[-70,30,12],[70,30,12]],"color":"#7196ad","scale":"1:1"}
+  ]
+}
