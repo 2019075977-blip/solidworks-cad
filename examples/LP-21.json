@@ -1,0 +1,17 @@
+{
+  "project": "LP-21",
+  "title": "安装板",
+  "units": "mm",
+  "projection": "first",
+  "revision": "A",
+  "parts": [{
+    "id": "LP-21-01",
+    "name": "四孔安装板",
+    "type": "plate",
+    "size": [200, 120, 12],
+    "holes": [[-80,-40,12],[80,-40,12],[-80,40,12],[80,40,12]],
+    "material": "钢材（教学密度）",
+    "density_kg_m3": 7850,
+    "bom": {"revision":"A", "source":"用户给定尺寸；密度用于理论质量复核", "note":"牌号、标准及处理未指定"}
+  }]
+}

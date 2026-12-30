@@ -1,0 +1,55 @@
+{
+  "scope": "LP-21-01, independent readback of Luna sample",
+  "dimensions_mm": [
+    12.0,
+    12.0,
+    20.0,
+    20.0,
+    80.0,
+    120.0,
+    160.0,
+    200.0
+  ],
+  "holes_centered_mm": [
+    [
+      -80.0,
+      -40.0,
+      12.0
+    ],
+    [
+      -80.0,
+      40.0,
+      12.0
+    ],
+    [
+      80.0,
+      -40.0,
+      12.0
+    ],
+    [
+      80.0,
+      40.0,
+      12.0
+    ]
+  ],
+  "volume_mm3": 282571.327895,
+  "mass_kg": 2.21818492397575,
+  "qty": 1,
+  "pdf_mm": [
+    420.16,
+    297.04
+  ],
+  "mesh_nonmanifold_edges": 0,
+  "associations": {
+    "PERSISTENT": 1,
+    "GEOMETRY": 3,
+    "UNRESOLVED": 4
+  },
+  "dwg_reopened": true,
+  "release": "HOLD",
+  "after_intent": {
+    "PERSISTENT": 1,
+    "GEOMETRY": 3,
+    "INTENT": 4
+  }
+}

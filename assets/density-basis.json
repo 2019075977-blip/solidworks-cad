@@ -1,0 +1,8 @@
+{
+  "scope": "TEACHING_ONLY",
+  "kg_per_m3": 7850,
+  "unit": "kg/m3",
+  "material_basis": "名义钢材，等密度教学假设。材质证明、牌号和热处理待项目确认。",
+  "reference": "https://orangebook.arcelormittal.com/explanatory-notes/cold-formed-sections/dimensions-of-sections",
+  "reference_use": "ArcelorMittal Orange Book, density assumption for theoretical steel section mass. Not material certification."
+}

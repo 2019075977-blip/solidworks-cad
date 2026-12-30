@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "scope": "Paired local suite",
   "results": [
     {
@@ -161,6 +161,23 @@
         "dimension_witnesses_checked": true,
         "extents_checked": true,
         "alignment_checked": true,
+        "frame": {
+          "template": "C06-A2-1",
+          "profile_sha256": "6a836d22838987a5f039a20a397096d339a708375d19d3abd7e498e7db4fc365",
+          "segments": 18,
+          "cells": 12,
+          "values": {
+            "material": "材料待定",
+            "scale": "1:1",
+            "paper": "A2",
+            "title": "定位板",
+            "drawing": "C06-160",
+            "sheet": "第 1 张  共 1 张"
+          },
+          "geometry": "MATCH",
+          "authority": "PENDING",
+          "release": "HOLD"
+        },
         "first_angle": {
           "front_center": [
             157,

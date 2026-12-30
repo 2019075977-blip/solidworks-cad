@@ -1,34 +1,19 @@
 {
-  "version": "2.0.0",
-  "source": "AutoCAD 2019 Core Console + Open CASCADE",
+  "version": "2.1.0",
+  "source": "AutoCAD 2019 + Open CASCADE",
   "scope": "Engineering review only / 设计评审",
-  "strict_reopens": {
-    "strict-inspection-ec04": {
-      "Model": [
-        12.0,
-        24.0,
-        25.0,
-        32.0,
-        45.0,
-        90.0,
-        110.0,
-        160.0
-      ]
-    },
-    "strict-inspection-dwg": {
-      "Model": [
-        12.0,
-        24.0,
-        25.0,
-        32.0,
-        45.0,
-        90.0,
-        110.0,
-        160.0
-      ]
-    }
+  "self_score": 86,
+  "independent": 86,
+  "original": 80,
+  "tests": {
+    "autocad": 40,
+    "solidworks": 22,
+    "passed": 13,
+    "skipped": [
+      "S07"
+    ]
   },
-  "equipment": {
+  "machinery": {
     "C-100": {
       "types": 3,
       "qty": 5,
@@ -108,29 +93,110 @@
       "release": "HOLD"
     }
   },
-  "packaged_dxf": {
-    "files": 48,
-    "checked_direct_dimensions": 166
+  "host": {
+    "year": "2019",
+    "status": "PASS",
+    "host_reads": [
+      "23.0",
+      "23.0"
+    ],
+    "dwg_reopened": true,
+    "dimensions": [
+      12.0,
+      24.0,
+      25.0,
+      32.0,
+      45.0,
+      90.0,
+      110.0,
+      160.0
+    ],
+    "frame": {
+      "template": "C06-A2-1",
+      "profile_sha256": "6a836d22838987a5f039a20a397096d339a708375d19d3abd7e498e7db4fc365",
+      "segments": 18,
+      "cells": 12,
+      "values": {
+        "material": "材料待定",
+        "scale": "1:1",
+        "paper": "A2",
+        "title": "定位板",
+        "drawing": "C06-160",
+        "sheet": "第 1 张  共 1 张"
+      },
+      "geometry": "MATCH",
+      "authority": "PENDING",
+      "release": "HOLD"
+    },
+    "source_unchanged": true
   },
-  "equipment_dxf": {
-    "files": 45,
-    "checked_direct_dimensions": 137
-  },
-  "tests": {
-    "CAD": 18,
-    "SW": 18,
-    "integration_passed": 13,
-    "skipped": [
-      "S07 - licensed SOLIDWORKS desktop required"
-    ]
-  },
-  "negative_labels": [
-    "-160",
-    "999 160",
-    "1600 / 160",
-    "160±3",
-    "160.001",
-    "Ø160"
+  "sw_releases": [
+    2019,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
   ],
-  "coverage": "Direct, single-label dimensions. Split text, asymmetric tolerances, limits and nested blocks require a separate check."
+  "evidence_counts": {
+    "persistent": 7,
+    "geometry": 125,
+    "intent": 34,
+    "negatives": 68
+  },
+  "LP21": {
+    "scope": "LP-21-01, independent readback of Luna sample",
+    "dimensions_mm": [
+      12.0,
+      12.0,
+      20.0,
+      20.0,
+      80.0,
+      120.0,
+      160.0,
+      200.0
+    ],
+    "holes_centered_mm": [
+      [
+        -80.0,
+        -40.0,
+        12.0
+      ],
+      [
+        -80.0,
+        40.0,
+        12.0
+      ],
+      [
+        80.0,
+        -40.0,
+        12.0
+      ],
+      [
+        80.0,
+        40.0,
+        12.0
+      ]
+    ],
+    "volume_mm3": 282571.327895,
+    "mass_kg": 2.21818492397575,
+    "qty": 1,
+    "pdf_mm": [
+      420.16,
+      297.04
+    ],
+    "mesh_nonmanifold_edges": 0,
+    "associations": {
+      "PERSISTENT": 1,
+      "GEOMETRY": 3,
+      "UNRESOLVED": 4
+    },
+    "dwg_reopened": true,
+    "release": "HOLD",
+    "after_intent": {
+      "PERSISTENT": 1,
+      "GEOMETRY": 3,
+      "INTENT": 4
+    }
+  }
 }

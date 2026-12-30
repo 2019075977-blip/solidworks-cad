@@ -1,0 +1,494 @@
+{
+  "status": "PASS_INTENT_SCOPE",
+  "files": 9,
+  "reviewed": 34,
+  "intent_sha256": "7403ab01156b4884d48c3c81de5756264d4f2573a7ee758f28d4e293efc81af9",
+  "after_in_these_files": {
+    "PERSISTENT": 2,
+    "GEOMETRY": 19,
+    "INTENT": 34
+  },
+  "wrong_handle_rejected": 34,
+  "shifted_pair_rejected": 34,
+  "unresolved_in_these_files": 0,
+  "limits": "仅限指定归档 DXF 的几何见证和设计意图。没有创建新的持久关联。另存后若句柄变化，应重新核对映射。",
+  "cases": [
+    {
+      "id": "C02",
+      "drawing": "examples/C02/PL-001.dxf",
+      "basis": "目标为 180×100 mm 板的孔中心，板左下投影基点 (125,115)，四角距相邻边各 20 mm。见证对象取矩形板和圆心，排除中心线。",
+      "source": "skills/autocad-skill/assets/plate.json",
+      "original_intact": true,
+      "before": {
+        "PERSISTENT": 1,
+        "GEOMETRY": 2,
+        "UNRESOLVED": 4
+      },
+      "after": {
+        "PERSISTENT": 1,
+        "GEOMETRY": 2,
+        "INTENT": 4
+      },
+      "checked": {
+        "2D0": {
+          "measured": 20.0,
+          "expected": 20,
+          "targets": [
+            "28F",
+            "290"
+          ],
+          "evidence": "INTENT"
+        },
+        "2DD": {
+          "measured": 20.0,
+          "expected": 20,
+          "targets": [
+            "291",
+            "28F"
+          ],
+          "evidence": "INTENT"
+        },
+        "2EA": {
+          "measured": 20.0,
+          "expected": 20,
+          "targets": [
+            "28F",
+            "290"
+          ],
+          "evidence": "INTENT"
+        },
+        "2F7": {
+          "measured": 20.0,
+          "expected": 20,
+          "targets": [
+            "292",
+            "28F"
+          ],
+          "evidence": "INTENT"
+        }
+      },
+      "wrong_handle_rejected": 4,
+      "shifted_pair_rejected": 4
+    },
+    {
+      "id": "LUNA",
+      "drawing": "examples/LUNA-PLATE-001/LUNA-PLATE-001.dxf",
+      "basis": "目标为 150×90 mm 板的孔中心，板左下投影基点 (50,135)，四角距相邻边各 15 mm。见证对象取矩形板和圆心，排除中心线。",
+      "source": "examples/LUNA-PLATE-001/job.json",
+      "original_intact": true,
+      "before": {
+        "PERSISTENT": 1,
+        "GEOMETRY": 3,
+        "UNRESOLVED": 4
+      },
+      "after": {
+        "PERSISTENT": 1,
+        "GEOMETRY": 3,
+        "INTENT": 4
+      },
+      "checked": {
+        "2D0": {
+          "measured": 15.0,
+          "expected": 15,
+          "targets": [
+            "28F",
+            "290"
+          ],
+          "evidence": "INTENT"
+        },
+        "2DD": {
+          "measured": 120.0,
+          "expected": 120,
+          "targets": [
+            "290",
+            "2AB"
+          ],
+          "evidence": "INTENT"
+        },
+        "2EA": {
+          "measured": 15.0,
+          "expected": 15,
+          "targets": [
+            "28F",
+            "290"
+          ],
+          "evidence": "INTENT"
+        },
+        "2F7": {
+          "measured": 60.0,
+          "expected": 60,
+          "targets": [
+            "290",
+            "2AC"
+          ],
+          "evidence": "INTENT"
+        }
+      },
+      "wrong_handle_rejected": 4,
+      "shifted_pair_rejected": 4
+    },
+    {
+      "id": "C06",
+      "drawing": "examples/C06/C06.dxf",
+      "basis": "项目基线 C06。主视图中心 (157,301)，160×90 外轮廓，2 个中心距 110 的 M12 螺纹孔关于中心对称。取实体底孔中心，剖视图中心 (444,145)，以大径投影线作 12 的两端。EC04 只增加公差和工艺，名义位置相同。",
+      "source": "skills/autocad-skill/scripts/gb_plate.py",
+      "original_intact": true,
+      "before": {
+        "GEOMETRY": 4,
+        "UNRESOLVED": 4
+      },
+      "after": {
+        "GEOMETRY": 4,
+        "INTENT": 4
+      },
+      "checked": {
+        "E2": {
+          "measured": 25.0,
+          "expected": 25.0,
+          "targets": [
+            "A5",
+            "AE"
+          ],
+          "evidence": "INTENT"
+        },
+        "F1": {
+          "measured": 110.0,
+          "expected": 110,
+          "targets": [
+            "AE",
+            "B0"
+          ],
+          "evidence": "INTENT"
+        },
+        "10F": {
+          "measured": 45.0,
+          "expected": 45.0,
+          "targets": [
+            "A2",
+            "B0"
+          ],
+          "evidence": "INTENT"
+        },
+        "158": {
+          "measured": 12.0,
+          "expected": 12,
+          "targets": [
+            "141",
+            "142"
+          ],
+          "evidence": "INTENT"
+        }
+      },
+      "wrong_handle_rejected": 4,
+      "shifted_pair_rejected": 4
+    },
+    {
+      "id": "EC04",
+      "drawing": "examples/industry/EC04/C06-160-B.dxf",
+      "basis": "项目基线 C06。主视图中心 (157,301)，160×90 外轮廓，2 个中心距 110 的 M12 螺纹孔关于中心对称。取实体底孔中心，剖视图中心 (444,145)，以大径投影线作 12 的两端。EC04 只增加公差和工艺，名义位置相同。",
+      "source": "skills/autocad-skill/scripts/gb_plate.py",
+      "original_intact": true,
+      "before": {
+        "GEOMETRY": 4,
+        "UNRESOLVED": 4
+      },
+      "after": {
+        "GEOMETRY": 4,
+        "INTENT": 4
+      },
+      "checked": {
+        "E2": {
+          "measured": 25.0,
+          "expected": 25.0,
+          "targets": [
+            "A5",
+            "AE"
+          ],
+          "evidence": "INTENT"
+        },
+        "F1": {
+          "measured": 110.0,
+          "expected": 110,
+          "targets": [
+            "AE",
+            "B0"
+          ],
+          "evidence": "INTENT"
+        },
+        "10F": {
+          "measured": 45.0,
+          "expected": 45.0,
+          "targets": [
+            "A2",
+            "B0"
+          ],
+          "evidence": "INTENT"
+        },
+        "158": {
+          "measured": 12.0,
+          "expected": 12,
+          "targets": [
+            "141",
+            "142"
+          ],
+          "evidence": "INTENT"
+        }
+      },
+      "wrong_handle_rejected": 4,
+      "shifted_pair_rejected": 4
+    },
+    {
+      "id": "J-001",
+      "drawing": "examples/industry/J-100/二维工程图/J-001/J-001.dxf",
+      "basis": "fixture 的 360×260 底板，四孔 Ø13，左右及上下面距边各 20。1:2 俯视中心为 (159,143)×2。选实际板外缘及孔心，孔径横跨右上孔的水平象限点。",
+      "source": "skills/solidworks-skill/scripts/industrial.py",
+      "original_intact": true,
+      "before": {
+        "GEOMETRY": 3,
+        "UNRESOLVED": 5
+      },
+      "after": {
+        "GEOMETRY": 3,
+        "INTENT": 5
+      },
+      "checked": {
+        "11E": {
+          "measured": 13.0,
+          "expected": 13,
+          "targets": [
+            "CF",
+            "CF"
+          ],
+          "evidence": "INTENT"
+        },
+        "131": {
+          "measured": 20.0,
+          "expected": 20,
+          "targets": [
+            "C8",
+            "CC"
+          ],
+          "evidence": "INTENT"
+        },
+        "140": {
+          "measured": 320.0,
+          "expected": 320,
+          "targets": [
+            "CC",
+            "CD"
+          ],
+          "evidence": "INTENT"
+        },
+        "14F": {
+          "measured": 20.0,
+          "expected": 20,
+          "targets": [
+            "C9",
+            "CC"
+          ],
+          "evidence": "INTENT"
+        },
+        "15E": {
+          "measured": 20.0,
+          "expected": 20,
+          "targets": [
+            "CB",
+            "CE"
+          ],
+          "evidence": "INTENT"
+        }
+      },
+      "wrong_handle_rejected": 5,
+      "shifted_pair_rejected": 5
+    },
+    {
+      "id": "P-005",
+      "drawing": "examples/industry/P-100/二维工程图/P-005/P-005.dxf",
+      "basis": "pusher 托座 36×96×70，孔 Ø9，距长边各 18、距短边各 10。1:1 主视中心 (159,307)，俯视中心 (159,143)。取可见板边、顶边、孔心和孔径，排除缸槽隐藏线。",
+      "source": "skills/solidworks-skill/scripts/industrial.py",
+      "original_intact": true,
+      "before": {
+        "UNRESOLVED": 6,
+        "GEOMETRY": 1
+      },
+      "after": {
+        "INTENT": 6,
+        "GEOMETRY": 1
+      },
+      "checked": {
+        "DE": {
+          "measured": 36.0,
+          "expected": 36,
+          "targets": [
+            "AF",
+            "B2"
+          ],
+          "evidence": "INTENT"
+        },
+        "ED": {
+          "measured": 70.0,
+          "expected": 70,
+          "targets": [
+            "B1",
+            "B0"
+          ],
+          "evidence": "INTENT"
+        },
+        "122": {
+          "measured": 9.0,
+          "expected": 9,
+          "targets": [
+            "D6",
+            "D6"
+          ],
+          "evidence": "INTENT"
+        },
+        "133": {
+          "measured": 18.0,
+          "expected": 18.0,
+          "targets": [
+            "CB",
+            "D5"
+          ],
+          "evidence": "INTENT"
+        },
+        "142": {
+          "measured": 10.0,
+          "expected": 10,
+          "targets": [
+            "CE",
+            "D5"
+          ],
+          "evidence": "INTENT"
+        },
+        "151": {
+          "measured": 10.0,
+          "expected": 10,
+          "targets": [
+            "D4",
+            "D6"
+          ],
+          "evidence": "INTENT"
+        }
+      },
+      "wrong_handle_rejected": 6,
+      "shifted_pair_rejected": 6
+    },
+    {
+      "id": "P-009",
+      "drawing": "examples/industry/P-100/二维工程图/P-009/P-009.dxf",
+      "basis": "罩壳外尺寸 300×200×130，内 R2，厚 2。主视及左视中心为 (159,307)×2 和 (345,307)×2。侧视宽度取直段外边，切点距外顶面 R+t。",
+      "source": "examples/industry/P-100/project.json",
+      "original_intact": true,
+      "before": {
+        "UNRESOLVED": 3
+      },
+      "after": {
+        "INTENT": 3
+      },
+      "checked": {
+        "D7": {
+          "measured": 300.0,
+          "expected": 300,
+          "targets": [
+            "AE",
+            "AF"
+          ],
+          "evidence": "INTENT"
+        },
+        "E6": {
+          "measured": 130.0,
+          "expected": 130,
+          "targets": [
+            "B1",
+            "AD"
+          ],
+          "evidence": "INTENT"
+        },
+        "F5": {
+          "measured": 200.0,
+          "expected": 200,
+          "targets": [
+            "B6",
+            "BD"
+          ],
+          "evidence": "INTENT"
+        }
+      },
+      "wrong_handle_rejected": 3,
+      "shifted_pair_rejected": 3
+    },
+    {
+      "id": "P-F",
+      "drawing": "examples/industry/P-100/二维工程图/P-F/P-F.dxf",
+      "basis": "U 形罩 2 道 90° 折弯。每折展开 BA = π(R+Kt)/2。折弯中心距外边 = 外腿高 − (R+t) + BA/2。K=0.4、R=t=2、外宽 200、腿高 130，1:2 俯视展开左下 (103,101)×2。见证为真实板边和折弯参考线。",
+      "source": "examples/industry/P-100/project.json",
+      "original_intact": true,
+      "before": {
+        "GEOMETRY": 2,
+        "UNRESOLVED": 2
+      },
+      "after": {
+        "GEOMETRY": 2,
+        "INTENT": 2
+      },
+      "checked": {
+        "CB": {
+          "measured": 128.1991149,
+          "expected": 128.19911485751285,
+          "targets": [
+            "A8",
+            "A9"
+          ],
+          "evidence": "INTENT"
+        },
+        "DA": {
+          "measured": 128.1991149,
+          "expected": 128.19911485751285,
+          "targets": [
+            "A8",
+            "AB"
+          ],
+          "evidence": "INTENT"
+        }
+      },
+      "wrong_handle_rejected": 2,
+      "shifted_pair_rejected": 2
+    },
+    {
+      "id": "S05",
+      "drawing": "examples/S05/P05.dxf",
+      "basis": "FL-101 法兰外径 160、厚 20，按 sheets.general_views 的 1:2 侧视投影，主图中心横坐标 174×2 − (厚/2 + 36)，视图净距 36×2。见证为可见顶底及左右外轮廓，排除内孔虚线。",
+      "source": "skills/solidworks-skill/assets/acceptance-set.json",
+      "original_intact": true,
+      "before": {
+        "UNRESOLVED": 2
+      },
+      "after": {
+        "INTENT": 2
+      },
+      "checked": {
+        "2EB": {
+          "measured": 160.0,
+          "expected": 160,
+          "targets": [
+            "2D3",
+            "2D4"
+          ],
+          "evidence": "INTENT"
+        },
+        "2FB": {
+          "measured": 20.0,
+          "expected": 20,
+          "targets": [
+            "2D2",
+            "2D1"
+          ],
+          "evidence": "INTENT"
+        }
+      },
+      "wrong_handle_rejected": 2,
+      "shifted_pair_rejected": 2
+    }
+  ]
+}

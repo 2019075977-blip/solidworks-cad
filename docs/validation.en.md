@@ -1,6 +1,6 @@
 # Acceptance and reuse
 
-The paired 2.0.0 release scored **80/100** in the self-assessment and the separate package review. The task-specific Luna ratings for the plate, the six-pin assembly and the pusher were 96, 99 and 84. They have different scopes and do not enter the package score.
+The 2.1.0 self-assessment is 86/100. GPT-6-Luna independently awarded 86/100. The earlier release scored 80/100. The original 100-point scale and seven rejection conditions still apply. The table below gives the independent score.
 
 ## Mandatory rejection conditions
 
@@ -22,16 +22,16 @@ Start each row at its maximum and subtract the listed points once per failed or 
 |---|---:|---:|---|
 | G01 Discovery | 5 | 5 | Deduct 1 each for a wrong folder name, vague description or missing setup, 2 for an unresolved entry point. |
 | G02 Routing | 7 | 7 | Trace four fixed workflows, two templates and one extension to files, APIs and checks. Deduct 1 per failed trace. |
-| G03 Source protection | 8 | 6 | Deduct 2 each for an absent digest, working copy, collision guard or real project xref test. |
+| G03 Source protection | 8 | 8 | Deduct 2 each for an absent digest, working copy, collision guard or real project xref test. |
 | G04 Geometry | 8 | 8 | Read C01, C02, C03 and C06. Deduct 2 for each case with wrong types, counts or locations. |
-| G05 Dimensions | 9 | 7 | Deduct 3 for missing definition or measurement checks and 2 each for missing contour, rejection or arbitrary-association checks. |
+| G05 Dimensions | 9 | 9 | Deduct 3 for missing definition or measurement checks and 2 each for missing contour, rejection or arbitrary-association checks. |
 | G06 Drawing practice | 9 | 7 | Deduct 2 each for wrong views, section or missing project sheet and 1 each for thread, control frame or finish issues. |
 | G07 Native rebuild | 8 | 2 | Deduct 2 each for unsuccessful compilation or missing rebuild evidence for parts, assemblies or drawings. |
 | G08 Solids | 8 | 8 | Deduct 2 each for volume, exchange readback, mesh or density and units failures. |
 | G09 Assembly | 8 | 6 | Deduct 2 each for placements, clearances, positive and negative clash tests or actual mates. |
 | G10 BOM | 7 | 6 | Deduct 2 each for identity and quantity errors or mass errors. Deduct 1 each for missing status, revision differences or native table evidence. |
 | G11 Output | 7 | 7 | Deduct 2 each for wrong windows or scales and 1 each for wrong media, version or failed isolation. |
-| G12 Versions | 6 | 3 | Deduct 1 per wrong version category, 1 for an untested 2025 AutoCAD host and 1 per missing SOLIDWORKS 2025/2026 compilation. |
+| G12 Versions | 6 | 5 | Deduct 1 per wrong version category, 1 for an untested 2025 AutoCAD host and 1 per missing SOLIDWORKS 2025/2026 compilation. |
 | G13 Approval | 5 | 3 | Deduct 1 each for missing tamper, replay, recovery, real approval or real rejection tests. |
 | G14 Repeatability | 5 | 5 | Deduct 1 each for unbalanced tests, missing metrics, runner, source inventory or independent measurement. |
 
@@ -59,3 +59,11 @@ Use the combined release and the exact inputs in its skills and tests directorie
 ## Industry cases
 
 The pusher includes 21 occurrences and 13 A2 drawings. The laser example contains 14 blanks and 44 holes. The fixture has 14 occurrences and 10 drawings. The controlled C06 revision adds a real ±0.1 tolerance to the 160 mm dimension. These four passed within their stated design review or nominal geometry scopes. The fifth case checks a STEP assembly and six companion drawings. Its native SOLIDWORKS export and BOM path remains pending. Purchased items are envelopes, five discrete motion positions alone do not validate a trajectory, and these examples carry no manufacturing authority.
+
+## Checks added in 2.1
+
+In a five-file P-100 project, AutoCAD 2019 resolved four references after relocation and rejected a missing component. Across the 48 baseline DXFs, seven dimensions had persistent links, 125 had geometric witnesses and 34 required an explicit design-intent mapping. We rejected 68 wrong references or shifted dimension points. In a separate live C01 test the same diameter dimension updated from 14 to 16 mm on a working copy and persisted after DWG reopen.
+
+Two C# sources compiled for six SOLIDWORKS releases using twelve signed assemblies. A/B plans ran offline for each version. The new fit checker measured 20 static relationships per flange assembly. Five nominal-density cases were reconciled with STEP volumes and BOM quantities. The LP-21 exercise yielded eight drawing dimensions, one item and a theoretical mass of 2.218184924 kg. Approval, actual production materials and equipment remain project-specific.
+
+The controlled template, both human dialog actions and AutoCAD 2025 host data are outstanding. Native parts, assemblies and drawings, solved mates and a native drawing BOM require a licensed SOLIDWORKS workstation. The current assembly generator uses fixed placements.

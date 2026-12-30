@@ -155,3 +155,15 @@ $env:AUTOCAD_PLOT_SCRIPT = (Resolve-Path '..\autocad-skill\scripts\cad.py').Path
 打开 `out/pusher-tutorial/result/report.json`，应有 10 种物料和 21 个装配实例。将 `BOM/BOM.xlsx` 中的数量与 STEP 中的各件实例相对照。每个抽样位置检查 210 对组件，5 处位置分别为 0、40、80、120、160 mm。检查 13 张配套 DXF，另查 `罩壳展开` 内的切割线和折弯参考图。使用 AutoCAD 2019 时，将 `dxf` 换成 `cad` 并换用新的输出目录，可联动输出 DWG 和 PDF。选型书位于 `out/sizing-tutorial/calculation/选型计算书.md`。
 
 在有许可的 SOLIDWORKS 工作站上，工程图导出后会调用新版 AutoCAD 技能对 DWG 和 DXF 的模型空间与各布局直接尺寸逐条复核。返回的 `verified_layout_dimensions` 为空时，查明原始图纸是否应有尺寸。嵌套图块、特殊标注和关联性另行核查。原生联调仍待实机验收。
+
+
+## 九、2.1 版新增复核
+
+按 [配合与清单](../references/fits.md) 复核实际 STEP 圆柱面。法兰的 A、B 版应各有 6 对对正孔、12 个销孔配合和 2 个导套配合。对照 [接口库验证](../references/interop-check.md) 的年版号、签名与受控目录执行离线编译，先检查报告中的 VALIDATED_WITHOUT_COM，再安排真实宿主联调。原生配合求解和工程图明细表需要授权工作站。
+
+~~~powershell
+& $py -B scripts/sw.py build examples/LP-21.json --mode neutral --drawings off --excel -o out/lp21
+& $py -B scripts/sw.py inspect out/lp21/三维模型/LP-21-01.step
+~~~
+
+安装板的包围尺寸为 200 × 120 × 12 mm。给定密度 7850 kg/m³ 时，理论质量为 2.218184924 kg。核对 BOM 数量为 1，材料牌号和表面处理留待项目确认。

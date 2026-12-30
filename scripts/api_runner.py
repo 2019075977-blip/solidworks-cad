@@ -124,15 +124,18 @@ def prepare(request,destination):
     return manifest
 
 
-def validate(root):
+def validate(root, *, claimed=False):
     plan=root/"plan.json"
     data=load(plan)
+    require(plan.is_file() and plan.resolve()==plan,"计划文件必须为普通文件")
     require(root.is_dir() and not root.is_symlink() and Path(data["root"])==root and
             data["platform"]==("CAD" if CAD else "SW"),"任务路径或平台不匹配")
-    require(not (root/"attempt.json").exists() and not (root/"result.json").exists(),"一次性计划已消费，先看状态和副本，禁止重放")
+    require((claimed or not (root/"attempt.json").exists()) and not (root/"result.json").exists(),"一次性计划已消费，先看状态和副本，禁止重放")
     require(0<=time.time()-data["created"]<=1800,"审阅计划已过期，请回读现状并重新拟定")
     require(data["engine"] in ALLOWED and data["code"]=="review"+ALLOWED[data["engine"]],"载荷名不符")
-    require(data["sha256"]==digest(root/data["code"]),"代码摘要改变")
+    payload=root/data["code"]
+    require(payload.is_file() and payload.resolve()==payload and data["sha256"]==digest(payload),"代码摘要改变或路径被重定向")
+    require(type(data["timeout"]) is int and 10<=data["timeout"]<=1800,"任务限时失效")
     for sub in ("backup","work","out"):
         p=root/sub
         require(p.is_dir() and p.resolve()==p,"目录重定向")
@@ -154,7 +157,7 @@ def human(root,data):
     gui.title("一次性 CAD API 审批   |   默认拒绝")
     gui.geometry("880x730")
     gui.minsize(600,470)
-    result=[False]
+    result=["CLOSED"]
     reviewed=tk.BooleanVar(value=False)
     header=("执行目的　"+data["purpose"]+"\n影响与风险　"+data["impact"]+
             "\n完整代码可使用当前账号权限。这不是安全沙箱。不要批准不明程序。\n"+
@@ -163,18 +166,21 @@ def human(root,data):
     bar=tk.Frame(gui)
     bar.pack(side="bottom",fill="x",padx=12,pady=12)
     tk.Checkbutton(bar,text="我已核对代码、备份、输出和副作用",variable=reviewed).pack(side="left")
+    def decide(action):
+        result[0]=action
+        gui.destroy()
     def approve():
         if reviewed.get():
-            result[0]=True
-            gui.destroy()
+            decide("APPROVED")
     tk.Button(bar,text="批准本次执行",command=approve).pack(side="right")
-    tk.Button(bar,text="拒绝",command=gui.destroy).pack(side="right",padx=10)
+    tk.Button(bar,text="拒绝",command=lambda:decide("REJECTED")).pack(side="right",padx=10)
     gui.bind("<Escape>",lambda e:gui.destroy())
     text=st.ScrolledText(gui,wrap="word",font=("Consolas",10))
     text.pack(fill="both",expand=True,padx=12)
     text.insert("end",json.dumps(data,ensure_ascii=False,indent=2)+"\n\n"+(root/data["code"]).read_text(encoding="utf-8-sig"))
     text.config(state="disabled")
-    gui.after(600000,gui.destroy)
+    seconds=max(0,min(600,1800-(time.time()-data["created"])))
+    gui.after(int(seconds*1000),lambda:decide("TIMED_OUT"))
     gui.mainloop()
     return result[0]
 
@@ -277,35 +283,44 @@ def launch(root,data):
         child([str(exe)],"payload.log")
 
 
+def record_result(root,data,result):
+    try:
+        result["snapshot"]=inventory(root,data)
+        for item in data["inputs"]:
+            require(result["snapshot"]["source/"+item["name"]]["unchanged"],"源图改变")
+            require(result["snapshot"]["backup/"+item["name"]]["sha256"]==item["sha256"],"备份改变")
+    except Exception as error:
+        result["status"]="FAILED"
+        result["inventory_error"]=str(error)
+    write_new(root/"result.json",result)
+
+
 def execute(root):
     root=root.resolve(strict=True)
-    data=validate(root)
     original=digest(root/"plan.json")
-    answer=human(root,data)
-    require(original==digest(root/"plan.json") and data==validate(root),"审阅期间发生改变")
+    data=validate(root)
+    require(original==digest(root/"plan.json"),"计划加载期间发生改变")
+    decision=human(root,data)
+    answer=decision=="APPROVED"
     write_new(root/"attempt.json",dict(time=dt.datetime.now().astimezone().isoformat(),
-              approved=answer,plan_sha256=original,code_sha256=data["sha256"]))
-    result=dict(status="DENIED" if not answer else "FAILED",checks={})
+              approved=answer,decision=decision,plan_sha256=original,code_sha256=data["sha256"]))
+    result=dict(status="DENIED" if not answer else "FAILED",checks={},decision=decision)
     try:
         if answer:
-            require(digest(root/data["code"])==data["sha256"],"代码已变动")
+            require(original==digest(root/"plan.json") and data==validate(root,claimed=True),
+                    "审阅期间发生改变")
             launch(root,data)
             require({f.name for f in (root/"out").iterdir()}==set(data["expect"]),"输出多于或少于批准清单")
             for file,spec in data["expect"].items():
                 result["checks"][file]=inspect_output(root/"out"/leaf(file),spec,root)
             result["status"]="VERIFIED_FIELDS_ONLY"
+    except subprocess.TimeoutExpired:
+        result["error"]="执行超时。请先检查宿主进程、工作副本和已有输出。禁止自动重放。"
+        result["timeout_seconds"]=data["timeout"]
     except Exception as e:
         result["error"]=str(e)
     finally:
-        try:
-            result["snapshot"]=inventory(root,data)
-            for i in data["inputs"]:
-                require(result["snapshot"]["source/"+i["name"]]["unchanged"],"源图改变")
-                require(result["snapshot"]["backup/"+i["name"]]["sha256"]==i["sha256"],"备份改变")
-        except Exception as e:
-            result["status"]="FAILED"
-            result["inventory_error"]=str(e)
-        write_new(root/"result.json",result)
+        record_result(root,data,result)
     print(json.dumps(result,ensure_ascii=False,indent=2))
     return 0 if result["status"]=="VERIFIED_FIELDS_ONLY" else 2
 

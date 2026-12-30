@@ -1,0 +1,37 @@
+{
+  "year": "2019",
+  "status": "PASS",
+  "host_reads": [
+    "23.0",
+    "23.0"
+  ],
+  "dwg_reopened": true,
+  "dimensions": [
+    12.0,
+    24.0,
+    25.0,
+    32.0,
+    45.0,
+    90.0,
+    110.0,
+    160.0
+  ],
+  "frame": {
+    "template": "C06-A2-1",
+    "profile_sha256": "6a836d22838987a5f039a20a397096d339a708375d19d3abd7e498e7db4fc365",
+    "segments": 18,
+    "cells": 12,
+    "values": {
+      "material": "材料待定",
+      "scale": "1:1",
+      "paper": "A2",
+      "title": "定位板",
+      "drawing": "C06-160",
+      "sheet": "第 1 张  共 1 张"
+    },
+    "geometry": "MATCH",
+    "authority": "PENDING",
+    "release": "HOLD"
+  },
+  "source_unchanged": true
+}

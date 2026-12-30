@@ -1,0 +1,43 @@
+{
+  "test": "C01 controlled radius edit only",
+  "checks": [
+    {
+      "dimensions": [
+        14.0,
+        20.0,
+        60.0,
+        120.0,
+        160.0
+      ],
+      "persistent": "297",
+      "holes": 6
+    },
+    {
+      "dimensions": [
+        16.0,
+        20.0,
+        60.0,
+        120.0,
+        160.0
+      ],
+      "persistent": "297",
+      "holes": 6,
+      "max_center_delta_mm": 1.4210854715202004e-14
+    },
+    {
+      "dimensions": [
+        16.0,
+        20.0,
+        60.0,
+        120.0,
+        160.0
+      ],
+      "persistent": "297",
+      "holes": 6,
+      "max_center_delta_mm": 1.4210854715202004e-14
+    }
+  ],
+  "source_unchanged": true,
+  "dwg_reopened": true,
+  "scope": "Disposable fixture. Section geometry is not regenerated. HOLD"
+}

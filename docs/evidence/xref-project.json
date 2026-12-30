@@ -1,0 +1,152 @@
+{
+  "state": "CHECKED_ATTACHMENTS_ONLY",
+  "files": {
+    "sheets/P-100.dwg": "4e21288ee29dc889247d690ee5ca02e0dfff9283f2cb2e136bfd175b074e2e71",
+    "sheets/P-004.dwg": "07bf30cc971c98a941e8577e35a9aa0674c4f25e4ef87601986cf4c3643362a0",
+    "sheets/P-005.dwg": "ee2714e1a2705a189ab5b8a5fd9a26d69745ac381ccb2ef3a6c22d835ef4aed7",
+    "units/DETAILS.dwg": "c375cdff01a0f6a18532f3ec86fb0968d0596ad0bee3c5b2853ed72e8fa8b667",
+    "P100-REVIEW.dwg": "1c5eac01063332e7220fcf8dee1dbb9579ad95146931a9febc4f311259bcc149"
+  },
+  "manifest_sha256": "be2b11104c6fc5ae30610d1d6359a600156d6932fd701c7a072a0832d6e93e7e",
+  "main": "P100-REVIEW.dwg",
+  "drawings": {
+    "sheets/P-100.dwg": {
+      "direct": [],
+      "resolved": {},
+      "dimensions": [
+        400.0,
+        562.0,
+        600.0
+      ],
+      "model_entities": 419,
+      "units": "mm"
+    },
+    "sheets/P-005.dwg": {
+      "direct": [],
+      "resolved": {},
+      "dimensions": [
+        9.0,
+        10.0,
+        10.0,
+        18.0,
+        36.0,
+        70.0,
+        96.0
+      ],
+      "model_entities": 122,
+      "units": "mm"
+    },
+    "sheets/P-004.dwg": {
+      "direct": [],
+      "resolved": {},
+      "dimensions": [
+        9.0,
+        12.0,
+        112.0,
+        134.0,
+        162.0,
+        162.0,
+        400.0,
+        600.0
+      ],
+      "model_entities": 110,
+      "units": "mm"
+    },
+    "units/DETAILS.dwg": {
+      "direct": [
+        "PUSHER",
+        "TABLE"
+      ],
+      "resolved": {
+        "TABLE": {
+          "file": "sheets/P-004.dwg",
+          "flags": 52,
+          "loaded_from_copy": true
+        },
+        "PUSHER": {
+          "file": "sheets/P-005.dwg",
+          "flags": 52,
+          "loaded_from_copy": true
+        }
+      },
+      "dimensions": [],
+      "model_entities": 3,
+      "units": "mm"
+    },
+    "P100-REVIEW.dwg": {
+      "direct": [
+        "ASSEMBLY",
+        "DETAILS"
+      ],
+      "resolved": {
+        "ASSEMBLY": {
+          "file": "sheets/P-100.dwg",
+          "flags": 52,
+          "loaded_from_copy": true
+        },
+        "DETAILS": {
+          "file": "units/DETAILS.dwg",
+          "flags": 52,
+          "loaded_from_copy": true
+        },
+        "TABLE": {
+          "file": "sheets/P-004.dwg",
+          "flags": 52,
+          "loaded_from_copy": true
+        },
+        "PUSHER": {
+          "file": "sheets/P-005.dwg",
+          "flags": 52,
+          "loaded_from_copy": true
+        }
+      },
+      "dimensions": [],
+      "model_entities": 3,
+      "units": "mm"
+    }
+  },
+  "source_unchanged": true,
+  "backup_unchanged": true,
+  "work_unchanged": true,
+  "manifest_unchanged": true,
+  "original_drawing_sha256": {
+    "P-100/P-100.dwg": "4e21288ee29dc889247d690ee5ca02e0dfff9283f2cb2e136bfd175b074e2e71",
+    "P-004/P-004.dwg": "07bf30cc971c98a941e8577e35a9aa0674c4f25e4ef87601986cf4c3643362a0",
+    "P-005/P-005.dwg": "ee2714e1a2705a189ab5b8a5fd9a26d69745ac381ccb2ef3a6c22d835ef4aed7"
+  },
+  "originals_unchanged": true,
+  "source": "P-100, P-004 and P-005 generated equipment sheets combined in two new DWG attachment hosts",
+  "scope": "Live relocated DWG project in AutoCAD 2019 Simplified Chinese. Controlled review assembly. No customer files or production sign-off.",
+  "runtime": "P.46.0.0",
+  "host_negative": {
+    "excluded": "sheets/P-005.dwg",
+    "alias": "PUSHER",
+    "flags": 20,
+    "readback": "REJECTED",
+    "reason": "未解析、未附着或覆盖型外参",
+    "log_sha256": "b8359965b8222469be5b350612e320d1655f2bb0869577dd93e149e0dc6cd79f"
+  },
+  "checked_labels": 18,
+  "reopen_logs_sha256": {
+    "scan-0.log": "6f4af02dd677eaf13c608553d3f03304ad6697c9b9c5d85a3857e9cd324d99ba",
+    "scan-1.log": "6622db10af1d301d473029980a494ef63ad5f1d53462f4913e07eb69d1d34362",
+    "scan-2.log": "08bb74e6a4fc9107b358c9fc2a08b2ea8b211bad2570832ac8e6e132d9f90012",
+    "scan-3.log": "f926451778893ecfed2b945cdce66122d46ec38a3ff39bd09d63f8029e00acde",
+    "scan-4.log": "b3d6b13c1216535e6c7df1d069ca4fc901cb81f2025b93b69cf03501d07c7393"
+  },
+  "source_sha256": "3630ba7c2998916288d39ab01877066ed97807bec98e653eecc7f4cd66fd9416",
+  "offline_tests": {
+    "passed": 7,
+    "failed": 0,
+    "cases": [
+      "directory_collision",
+      "source_integrity",
+      "cycle",
+      "escape",
+      "duplicate_basename",
+      "host_paths_flags",
+      "failure_snapshot"
+    ]
+  },
+  "git_lf_source_sha256": "d7daee840a5d53836d5a39f6d60b52a4506b0bc28cdbb2e295e1c6fc2f2d7207"
+}

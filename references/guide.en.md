@@ -64,7 +64,7 @@ For the pusher, open `out/pusher/result/report.json` and reconcile `BOM/BOM.xlsx
 
 ## Native and offline boundaries
 
-SOLIDWORKS desktop, its matching interop assemblies, .NET Framework compiler, metric templates and a local license are required for native files. The C# runner was compile-tested against interop versions for 2019 and 2022–2024. Native part, assembly, drawing, sheet metal and BOM workflows require a desktop acceptance run. Supplying an approved .sldbomtbt template requests an inserted native table. The automated three-view drawing requires review of tolerances, annotations, section and table placement. The SW export route also uses the companion AutoCAD reader to verify exported drawings.
+SOLIDWORKS desktop, its matching interop assemblies, .NET Framework compiler, metric templates and a local license are required for native files. The C# runner was compile-tested against interop versions for 2019 and 2022–2026. Native part, assembly, drawing, sheet metal and BOM workflows require a desktop acceptance run. Supplying an approved .sldbomtbt template requests an inserted native table. The automated three-view drawing requires review of tolerances, annotations, section and table placement. The SW export route also uses the companion AutoCAD reader to verify exported drawings.
 
 Excel export uses the packaged Codex Node runtime with @oai/artifact-tool. Set CAD_ARTIFACT_NODE to its trusted node directory if necessary. The source CSV, JSON and the checked XLSX serve different readers. Quantities and masses must be checked after editing the design. Missing densities keep totals pending.
 
@@ -73,3 +73,8 @@ Excel export uses the packaged Codex Node runtime with @oai/artifact-tool. Set C
 Use `& $py -B scripts/api_runner.py plan templates/request.json new-folder` to prepare a review. Inspect the input copies, purpose, complete code, side effects and output assertions. `& $py -B scripts/api_runner.py review new-folder` requires a real person to click the approval window. The approval expires and is single-use. Run `& $py -B scripts/api_runner.py status new-folder` to check the current state after errors. The approval mechanism runs with the caller's permissions. Untrusted code requires an independently secured environment. No automated approval or replay is permitted. Source replacement, deletion, bulk edits and external changes require explicit authorization.
 
 The current automatic checks cover the stated geometry and sample inputs. Shop approval requires customer templates, materials, tolerances, a controlled BOM, actual supplier parts, DFM, safety assessment and engineering sign-off. A failed or skipped check always remains visible.
+
+
+## Version 2.1 checks
+
+[Signed interop builds](interop-check.md) · [Cylindrical faces and BOM](fits.md)

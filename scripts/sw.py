@@ -201,6 +201,7 @@ def build(args,raw,plan):
             models.mkdir()
             result.update(solids_build(plan,models))
         except ImportError as exc:
+            ok=False
             result["errors"].append(f"交换模型依赖缺失，{exc}。可用 setup 配置隔离环境")
         except ERRORS as exc:
             if getattr(exc,"collision",None):
@@ -223,6 +224,11 @@ def build(args,raw,plan):
                     result["warnings"].append("未找到 AutoCAD 配套技能，本次仅输出三维文件")
     if result.get("models"):
         try:
+            if plan["items"] and plan["assembly"].get("checks"):
+                from fit_readback import measure_fits
+                from bom import step_occurrences
+                assembly_file=out/"三维模型"/(plan["project"]+".step")
+                result["fit_readback"]=measure_fits(plan,step_occurrences(assembly_file,with_shapes=True))
             from bom import build_bom
             result["bom"]=build_bom(out,plan,result)
             if args.excel:
@@ -230,7 +236,7 @@ def build(args,raw,plan):
                 export(out/"BOM/BOM.json",out/"BOM/BOM.xlsx")
                 result["excel"]="BOM/BOM.xlsx"
         except ERRORS as exc:
-            result["errors"].append("BOM 校核失败，"+str(exc))
+            result["errors"].append("配合或 BOM 校核失败，"+str(exc))
             ok=False
     if want_native:
         if not ok:
@@ -238,6 +244,9 @@ def build(args,raw,plan):
         else:
             try:
                 report=native.invoke(api,out/"SOLIDWORKS",args.interop)
+                if plan["items"] and result.get("bom"):
+                    from fit_readback import reconcile_native
+                    result["native_bom_readback"]=reconcile_native(report["native_bom"],result["bom"])
                 result["native"]=report
                 result["native_status"]=f'原生流程完成，共 {len(report["files"])} 个文件，详见 SOLIDWORKS/native-report.json'
                 result["warnings"].extend(report["warnings"])

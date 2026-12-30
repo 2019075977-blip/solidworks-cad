@@ -28,7 +28,7 @@ def csv_new(path,columns,rows):
     need(read==expected,"CSV 保存后数据不一致")
 
 
-def step_occurrences(path):
+def step_occurrences(path, *, with_shapes=False):
     from OCP.XCAFDoc import XCAFDoc_DocumentTool
     from OCP.STEPCAFControl import STEPCAFControl_Reader
     from OCP.TDataStd import TDataStd_Name
@@ -58,8 +58,13 @@ def step_occurrences(path):
         tag=name(inst)
         need(tag not in result,"STEP 装配实例代号重复")
         tr=tool.GetLocation_s(inst).Transformation()
+        need(all(abs(tr.Value(i,3)-(1 if i==3 else 0))<1e-7 for i in range(1,4)) and
+             not tr.IsNegative() and abs(tr.ScaleFactor()-1)<1e-7,
+             "此任务只接受无缩放、绕 Z 轴的刚体实例 "+tag)
         result[tag]={"label":name(ref),"xyz":list(tr.TranslationPart().Coord()),
                      "angle":math.degrees(math.atan2(tr.Value(2,1),tr.Value(1,1)))}
+        if with_shapes:
+            result[tag]["shape"]=tool.GetShape_s(inst)
     return result
 
 

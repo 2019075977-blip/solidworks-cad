@@ -1,8 +1,12 @@
 # SOLIDWORKS 机械建模与出图
 
-[中文](README.md) · [English](README.en.md) · [v2.0.0](CHANGELOG.md) · [ZIP](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.0.0/solidworks-skill.zip) · [完整双技能包 / Both skills](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.0.0/CAD-SW-Skills-v2.0.0.zip)
+[中文](README.md) · [English](README.en.md) · [v2.1.0](CHANGELOG.md) · [ZIP](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.0/solidworks-skill.zip) · [完整双技能包 / Both skills](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.0/CAD-SW-Skills-v2.1.0.zip)
 
-推料机包含 10 种、21 个模型实例，默认行程为 160 mm。装配中的气缸、导轨等按简化包络建模。工程示例和 BOM 状态均为待核。 STEP、IGES、STL 和 AutoCAD 配套图已实测。SOLIDWORKS 2019、2022、2023、2024 的接口库编译通过，原生主程序、原生 BOM、钣金与 Simulation 待实机验证。
+**v2.1.0 实测 86/100**，上版 80 分。GPT‑6‑Luna 按原表独立复测，7 条否决项均未触发。[逐项复核](docs/review.zh.md) · [独立实测](docs/evidence/luna-independent-21.md) · [Excel 复评分表](docs/scorecard.xlsx)
+
+[六版编译](references/interop-check.md) · [实测配合与质量](references/fits.md) · [新题 STEP](examples/LP-21-01.step) · [Excel](examples/LP-21-BOM.xlsx)
+
+推料机包含 10 种、21 个模型实例，默认行程为 160 mm。装配中的气缸、导轨等按简化包络建模。工程示例和 BOM 状态均为待核。 STEP、IGES、STL 和 AutoCAD 配套图已实测。SOLIDWORKS 2019 与 2022 至 2026 的接口库编译通过，原生主程序、原生 BOM、钣金与 Simulation 待实机验证。
 
 ![气缸推料装配与拆分 / Pusher assembly and exploded view](docs/pusher.png)
 
@@ -57,7 +61,7 @@ Agent 生成的扩展代码先建立备份和工作副本，由本人审阅批�
 
 ## 如何复核这一版
 
-两套技能的 36 项单元测试均通过。48 份样图共核对 166 个直接尺寸。六类非标模板共出 43 张配套图，另有两份展开文件。[逐项复测记录](docs/final-review.json)
+两套技能的 62 项单元测试均通过。48 份样图共核对 166 个直接尺寸。六类非标模板共出 43 张配套图，另有两份展开文件。[逐项复测记录](docs/final-review.json)
 
 [100 分复查表](docs/rubric.zh.md) · [14 道带数字判据的题](docs/acceptance.zh.md) · [联合验证记录](docs/verification.json) · [English rubric and tests](docs/validation.en.md)
 

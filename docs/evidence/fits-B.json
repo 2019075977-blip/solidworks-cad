@@ -1,0 +1,227 @@
+{
+  "scope": "STATIC_STEP_FACES",
+  "native_mates_verified": false,
+  "counts": {
+    "aligned_patterns": 6,
+    "pin_clearance": 12,
+    "bore_clearance": 2
+  },
+  "checks": [
+    {
+      "kind": "aligned_patterns",
+      "center_mm": [
+        0.0,
+        60.0
+      ],
+      "offset_mm": 0.0
+    },
+    {
+      "kind": "aligned_patterns",
+      "center_mm": [
+        51.9615242271,
+        30.0
+      ],
+      "offset_mm": 0.0
+    },
+    {
+      "kind": "aligned_patterns",
+      "center_mm": [
+        51.9615242271,
+        -30.0
+      ],
+      "offset_mm": 0.0
+    },
+    {
+      "kind": "aligned_patterns",
+      "center_mm": [
+        0.0,
+        -60.0
+      ],
+      "offset_mm": 0.0
+    },
+    {
+      "kind": "aligned_patterns",
+      "center_mm": [
+        -51.9615242271,
+        -30.0
+      ],
+      "offset_mm": 0.0
+    },
+    {
+      "kind": "aligned_patterns",
+      "center_mm": [
+        -51.9615242271,
+        30.0
+      ],
+      "offset_mm": 0.0
+    },
+    {
+      "kind": "pin_clearance",
+      "shaft": "FL-105-01",
+      "host": "FL-101",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 20.0
+        }
+      ]
+    },
+    {
+      "kind": "pin_clearance",
+      "shaft": "FL-105-02",
+      "host": "FL-101",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 20.0
+        }
+      ]
+    },
+    {
+      "kind": "pin_clearance",
+      "shaft": "FL-105-03",
+      "host": "FL-101",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 20.0
+        }
+      ]
+    },
+    {
+      "kind": "pin_clearance",
+      "shaft": "FL-105-04",
+      "host": "FL-101",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 20.0
+        }
+      ]
+    },
+    {
+      "kind": "pin_clearance",
+      "shaft": "FL-105-05",
+      "host": "FL-101",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 20.0
+        }
+      ]
+    },
+    {
+      "kind": "pin_clearance",
+      "shaft": "FL-105-06",
+      "host": "FL-101",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 20.0
+        }
+      ]
+    },
+    {
+      "kind": "pin_clearance",
+      "shaft": "FL-105-01",
+      "host": "FL-102",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 12.0
+        }
+      ]
+    },
+    {
+      "kind": "pin_clearance",
+      "shaft": "FL-105-02",
+      "host": "FL-102",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 12.0
+        }
+      ]
+    },
+    {
+      "kind": "pin_clearance",
+      "shaft": "FL-105-03",
+      "host": "FL-102",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 12.0
+        }
+      ]
+    },
+    {
+      "kind": "pin_clearance",
+      "shaft": "FL-105-04",
+      "host": "FL-102",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 12.0
+        }
+      ]
+    },
+    {
+      "kind": "pin_clearance",
+      "shaft": "FL-105-05",
+      "host": "FL-102",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 12.0
+        }
+      ]
+    },
+    {
+      "kind": "pin_clearance",
+      "shaft": "FL-105-06",
+      "host": "FL-102",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 12.0
+        }
+      ]
+    },
+    {
+      "kind": "bore_clearance",
+      "shaft": "FL-104-01",
+      "host": "FL-101",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 20.0
+        }
+      ]
+    },
+    {
+      "kind": "bore_clearance",
+      "shaft": "FL-104-01",
+      "host": "FL-102",
+      "sections": [
+        {
+          "diametral_gap_mm": 0.2,
+          "axis_error_mm": 0.0,
+          "overlap_mm": 12.0
+        }
+      ]
+    }
+  ]
+}

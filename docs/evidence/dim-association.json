@@ -1,0 +1,1414 @@
+{
+  "scope": "G05 | 直接标注与插入块内的几何见证。DIMASSOC 记录链仅代表文件证据，自动更新须在宿主中重建测试。",
+  "ezdxf": "1.4.3",
+  "files": 48,
+  "total": 166,
+  "counts": {
+    "PASS": 132,
+    "REVIEW": 34
+  },
+  "evidence": {
+    "PERSISTENT": 7,
+    "GEOMETRY": 125,
+    "UNRESOLVED": 34
+  },
+  "explanation": "候选有歧义时须提供设计意图。无尺寸样本标为 REVIEW。C06 的显式判据为追加验证，未重复计入汇总。测量在原件副本上进行。",
+  "unit_tests": [
+    "test_broken_reference_chain",
+    "test_cli_source_protection_and_existing_output",
+    "test_existing_wrong_target",
+    "test_header_is_insufficient",
+    "test_intent_cannot_replace_native_target",
+    "test_intent_points_detect_same_length_shift",
+    "test_layers_and_duplicate_witnesses",
+    "test_nested_rotation_translation_and_scaling",
+    "test_paperspace_kept_separate",
+    "test_reference_graph",
+    "test_same_xy_wrong_elevation_and_forged_label"
+  ],
+  "negative_real_copy": {
+    "sample": "examples/C01/M-001.dxf",
+    "mutation": "CIRCLE #295 geometry reactor removed in memory",
+    "result": {
+      "id": "297",
+      "layout": "Model",
+      "type": 3,
+      "witnesses": [
+        {
+          "point": [
+            198.7367907514641,
+            201.5001711049186,
+            0.0
+          ],
+          "shared_corner": false,
+          "candidates": {
+            "295": [
+              "radial"
+            ]
+          },
+          "recorded": "295"
+        }
+      ],
+      "failures": [
+        "missing_geometry_reactor"
+      ],
+      "review": [],
+      "evidence": "UNRESOLVED",
+      "value": 14.0,
+      "native": {
+        "handle": "2AF",
+        "links": [
+          {
+            "slot": 2,
+            "snap": 3,
+            "objects": [
+              "295"
+            ]
+          }
+        ],
+        "flags": 2
+      },
+      "status": "FAIL"
+    }
+  },
+  "c06_intent": {
+    "complete": true,
+    "allowed_layers": [
+      "OUT",
+      "THREAD"
+    ],
+    "dimensions": {
+      "D3": {
+        "value": 160,
+        "witnesses": [
+          "A5",
+          "A3"
+        ],
+        "points": [
+          [
+            77,
+            346
+          ],
+          [
+            237,
+            346
+          ]
+        ]
+      },
+      "E2": {
+        "value": 25,
+        "witnesses": [
+          "A5",
+          "AE"
+        ],
+        "points": [
+          [
+            77,
+            346
+          ],
+          [
+            102,
+            301
+          ]
+        ]
+      },
+      "F1": {
+        "value": 110,
+        "witnesses": [
+          "AE",
+          "B0"
+        ],
+        "points": [
+          [
+            102,
+            301
+          ],
+          [
+            212,
+            301
+          ]
+        ]
+      },
+      "100": {
+        "value": 90,
+        "witnesses": [
+          "A2",
+          "A4"
+        ],
+        "points": [
+          [
+            237,
+            256
+          ],
+          [
+            237,
+            346
+          ]
+        ]
+      },
+      "10F": {
+        "value": 45,
+        "witnesses": [
+          "A2",
+          "B0"
+        ],
+        "points": [
+          [
+            237,
+            256
+          ],
+          [
+            212,
+            301
+          ]
+        ]
+      },
+      "11E": {
+        "value": 24,
+        "witnesses": [
+          "A6",
+          "A8"
+        ],
+        "points": [
+          [
+            237,
+            133
+          ],
+          [
+            237,
+            157
+          ]
+        ]
+      },
+      "149": {
+        "value": 32,
+        "witnesses": [
+          "13C",
+          "13D"
+        ],
+        "points": [
+          [
+            428,
+            157
+          ],
+          [
+            460,
+            157
+          ]
+        ]
+      },
+      "158": {
+        "value": 12,
+        "witnesses": [
+          "141",
+          "142"
+        ],
+        "points": [
+          [
+            383,
+            133
+          ],
+          [
+            395,
+            133
+          ]
+        ]
+      }
+    }
+  },
+  "c06_check": {
+    "status": "PASS",
+    "evidence": {
+      "INTENT": 8
+    },
+    "dimensions": [
+      {
+        "id": "D3",
+        "layout": "Model",
+        "type": 0,
+        "witnesses": [
+          {
+            "point": [
+              77.0,
+              346.0,
+              0.0
+            ],
+            "shared_corner": true,
+            "candidates": {
+              "A4": [
+                "endpoint"
+              ],
+              "A5": [
+                "endpoint"
+              ]
+            },
+            "requested": "A5"
+          },
+          {
+            "point": [
+              237.0,
+              346.0,
+              0.0
+            ],
+            "shared_corner": true,
+            "candidates": {
+              "A3": [
+                "endpoint"
+              ],
+              "A4": [
+                "endpoint"
+              ]
+            },
+            "requested": "A3"
+          }
+        ],
+        "failures": [],
+        "review": [],
+        "evidence": "INTENT",
+        "value": 160.0,
+        "status": "PASS"
+      },
+      {
+        "id": "E2",
+        "layout": "Model",
+        "type": 0,
+        "witnesses": [
+          {
+            "point": [
+              77.0,
+              346.0,
+              0.0
+            ],
+            "shared_corner": true,
+            "candidates": {
+              "A4": [
+                "endpoint"
+              ],
+              "A5": [
+                "endpoint"
+              ]
+            },
+            "requested": "A5"
+          },
+          {
+            "point": [
+              102.0,
+              301.0,
+              0.0
+            ],
+            "shared_corner": false,
+            "candidates": {
+              "AE": [
+                "center"
+              ],
+              "AF": [
+                "center"
+              ]
+            },
+            "requested": "AE"
+          }
+        ],
+        "failures": [],
+        "review": [],
+        "evidence": "INTENT",
+        "value": 25.0,
+        "status": "PASS"
+      },
+      {
+        "id": "F1",
+        "layout": "Model",
+        "type": 0,
+        "witnesses": [
+          {
+            "point": [
+              102.0,
+              301.0,
+              0.0
+            ],
+            "shared_corner": false,
+            "candidates": {
+              "AE": [
+                "center"
+              ],
+              "AF": [
+                "center"
+              ]
+            },
+            "requested": "AE"
+          },
+          {
+            "point": [
+              212.0,
+              301.0,
+              0.0
+            ],
+            "shared_corner": false,
+            "candidates": {
+              "B0": [
+                "center"
+              ],
+              "B1": [
+                "center"
+              ]
+            },
+            "requested": "B0"
+          }
+        ],
+        "failures": [],
+        "review": [],
+        "evidence": "INTENT",
+        "value": 110.0,
+        "status": "PASS"
+      },
+      {
+        "id": "100",
+        "layout": "Model",
+        "type": 0,
+        "witnesses": [
+          {
+            "point": [
+              237.0,
+              256.0,
+              0.0
+            ],
+            "shared_corner": true,
+            "candidates": {
+              "A2": [
+                "endpoint"
+              ],
+              "A3": [
+                "endpoint"
+              ]
+            },
+            "requested": "A2"
+          },
+          {
+            "point": [
+              237.0,
+              346.0,
+              0.0
+            ],
+            "shared_corner": true,
+            "candidates": {
+              "A3": [
+                "endpoint"
+              ],
+              "A4": [
+                "endpoint"
+              ]
+            },
+            "requested": "A4"
+          }
+        ],
+        "failures": [],
+        "review": [],
+        "evidence": "INTENT",
+        "value": 90.0,
+        "status": "PASS"
+      },
+      {
+        "id": "10F",
+        "layout": "Model",
+        "type": 0,
+        "witnesses": [
+          {
+            "point": [
+              237.0,
+              256.0,
+              0.0
+            ],
+            "shared_corner": true,
+            "candidates": {
+              "A2": [
+                "endpoint"
+              ],
+              "A3": [
+                "endpoint"
+              ]
+            },
+            "requested": "A2"
+          },
+          {
+            "point": [
+              212.0,
+              301.0,
+              0.0
+            ],
+            "shared_corner": false,
+            "candidates": {
+              "B0": [
+                "center"
+              ],
+              "B1": [
+                "center"
+              ]
+            },
+            "requested": "B0"
+          }
+        ],
+        "failures": [],
+        "review": [],
+        "evidence": "INTENT",
+        "value": 45.0,
+        "status": "PASS"
+      },
+      {
+        "id": "11E",
+        "layout": "Model",
+        "type": 0,
+        "witnesses": [
+          {
+            "point": [
+              237.0,
+              133.0,
+              0.0
+            ],
+            "shared_corner": true,
+            "candidates": {
+              "A6": [
+                "endpoint"
+              ],
+              "A7": [
+                "endpoint"
+              ]
+            },
+            "requested": "A6"
+          },
+          {
+            "point": [
+              237.0,
+              157.0,
+              0.0
+            ],
+            "shared_corner": true,
+            "candidates": {
+              "A7": [
+                "endpoint"
+              ],
+              "A8": [
+                "endpoint"
+              ]
+            },
+            "requested": "A8"
+          }
+        ],
+        "failures": [],
+        "review": [],
+        "evidence": "INTENT",
+        "value": 24.0,
+        "status": "PASS"
+      },
+      {
+        "id": "149",
+        "layout": "Model",
+        "type": 0,
+        "witnesses": [
+          {
+            "point": [
+              428.0,
+              157.0,
+              0.0
+            ],
+            "shared_corner": true,
+            "candidates": {
+              "134": [
+                "endpoint"
+              ],
+              "13C": [
+                "endpoint"
+              ]
+            },
+            "requested": "13C"
+          },
+          {
+            "point": [
+              460.0,
+              157.0,
+              0.0
+            ],
+            "shared_corner": true,
+            "candidates": {
+              "136": [
+                "endpoint"
+              ],
+              "13D": [
+                "endpoint"
+              ]
+            },
+            "requested": "13D"
+          }
+        ],
+        "failures": [],
+        "review": [],
+        "evidence": "INTENT",
+        "value": 32.0,
+        "status": "PASS"
+      },
+      {
+        "id": "158",
+        "layout": "Model",
+        "type": 0,
+        "witnesses": [
+          {
+            "point": [
+              383.0,
+              133.0,
+              0.0
+            ],
+            "shared_corner": false,
+            "candidates": {
+              "131": [
+                "edge"
+              ],
+              "141": [
+                "endpoint"
+              ]
+            },
+            "requested": "141"
+          },
+          {
+            "point": [
+              395.0,
+              133.0,
+              0.0
+            ],
+            "shared_corner": false,
+            "candidates": {
+              "133": [
+                "edge"
+              ],
+              "142": [
+                "endpoint"
+              ]
+            },
+            "requested": "142"
+          }
+        ],
+        "failures": [],
+        "review": [],
+        "evidence": "INTENT",
+        "value": 12.0,
+        "status": "PASS"
+      }
+    ]
+  },
+  "drawings": {
+    "examples/C01/M-001.dxf": {
+      "status": "PASS",
+      "total": 5,
+      "evidence": {
+        "PERSISTENT": 1,
+        "GEOMETRY": 4
+      },
+      "issues": [],
+      "persistent": [
+        {
+          "id": "297",
+          "layout": "Model",
+          "type": 3,
+          "witnesses": [
+            {
+              "point": [
+                198.7367907514641,
+                201.5001711049186,
+                0.0
+              ],
+              "shared_corner": false,
+              "candidates": {
+                "295": [
+                  "radial"
+                ]
+              },
+              "recorded": "295"
+            }
+          ],
+          "failures": [],
+          "review": [],
+          "evidence": "PERSISTENT",
+          "value": 14.0,
+          "native": {
+            "handle": "2AF",
+            "links": [
+              {
+                "slot": 2,
+                "snap": 3,
+                "objects": [
+                  "295"
+                ]
+              }
+            ],
+            "flags": 2
+          },
+          "status": "PASS"
+        }
+      ],
+      "review_ids": []
+    },
+    "examples/C02/PL-001.dxf": {
+      "status": "REVIEW",
+      "total": 7,
+      "evidence": {
+        "PERSISTENT": 1,
+        "GEOMETRY": 2,
+        "UNRESOLVED": 4
+      },
+      "issues": [],
+      "persistent": [
+        {
+          "id": "295",
+          "layout": "Model",
+          "type": 3,
+          "witnesses": [
+            {
+              "point": [
+                279.7608137879105,
+                192.0758030444152,
+                0.0
+              ],
+              "shared_corner": false,
+              "candidates": {
+                "293": [
+                  "radial"
+                ]
+              },
+              "recorded": "293"
+            }
+          ],
+          "failures": [],
+          "review": [],
+          "evidence": "PERSISTENT",
+          "value": 12.0,
+          "native": {
+            "handle": "2AD",
+            "links": [
+              {
+                "slot": 2,
+                "snap": 3,
+                "objects": [
+                  "293"
+                ]
+              }
+            ],
+            "flags": 2
+          },
+          "status": "PASS"
+        }
+      ],
+      "review_ids": [
+        "2D0",
+        "2DD",
+        "2EA",
+        "2F7"
+      ]
+    },
+    "examples/C03/C03-attributes.dxf": {
+      "status": "REVIEW",
+      "total": 0,
+      "evidence": {},
+      "issues": [
+        "no_dimensions"
+      ],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/C03/C03.dxf": {
+      "status": "PASS",
+      "total": 2,
+      "evidence": {
+        "GEOMETRY": 2
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/C04/C04.dxf": {
+      "status": "REVIEW",
+      "total": 0,
+      "evidence": {},
+      "issues": [
+        "no_dimensions"
+      ],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/C06/C06.dxf": {
+      "status": "REVIEW",
+      "total": 8,
+      "evidence": {
+        "GEOMETRY": 4,
+        "UNRESOLVED": 4
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": [
+        "E2",
+        "F1",
+        "10F",
+        "158"
+      ]
+    },
+    "examples/industry/EC04/C06-160-B.dxf": {
+      "status": "REVIEW",
+      "total": 8,
+      "evidence": {
+        "GEOMETRY": 4,
+        "UNRESOLVED": 4
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": [
+        "E2",
+        "F1",
+        "10F",
+        "158"
+      ]
+    },
+    "examples/industry/J-100/二维工程图/J-001/J-001.dxf": {
+      "status": "REVIEW",
+      "total": 8,
+      "evidence": {
+        "GEOMETRY": 3,
+        "UNRESOLVED": 5
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": [
+        "11E",
+        "131",
+        "140",
+        "14F",
+        "15E"
+      ]
+    },
+    "examples/industry/J-100/二维工程图/J-002/J-002.dxf": {
+      "status": "PASS",
+      "total": 2,
+      "evidence": {
+        "GEOMETRY": 2
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/J-100/二维工程图/J-003/J-003.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/J-100/二维工程图/J-004/J-004.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/J-100/二维工程图/J-005/J-005.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/J-100/二维工程图/J-006/J-006.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/J-100/二维工程图/J-007/J-007.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/J-100/二维工程图/J-008/J-008.dxf": {
+      "status": "PASS",
+      "total": 2,
+      "evidence": {
+        "GEOMETRY": 2
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/J-100/二维工程图/J-100/J-100.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/J-100/二维工程图/J-W/J-W.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/laser/CUT.dxf": {
+      "status": "REVIEW",
+      "total": 0,
+      "evidence": {},
+      "issues": [
+        "no_dimensions"
+      ],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/laser/排版预览_禁止下机.dxf": {
+      "status": "REVIEW",
+      "total": 0,
+      "evidence": {},
+      "issues": [
+        "no_dimensions"
+      ],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/P-100/二维工程图/P-001/P-001.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/P-100/二维工程图/P-002/P-002.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/P-100/二维工程图/P-003/P-003.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/P-100/二维工程图/P-004/P-004.dxf": {
+      "status": "PASS",
+      "total": 8,
+      "evidence": {
+        "GEOMETRY": 8
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/P-100/二维工程图/P-005/P-005.dxf": {
+      "status": "REVIEW",
+      "total": 7,
+      "evidence": {
+        "UNRESOLVED": 6,
+        "GEOMETRY": 1
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": [
+        "DE",
+        "ED",
+        "122",
+        "133",
+        "142",
+        "151"
+      ]
+    },
+    "examples/industry/P-100/二维工程图/P-006/P-006.dxf": {
+      "status": "PASS",
+      "total": 2,
+      "evidence": {
+        "GEOMETRY": 2
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/P-100/二维工程图/P-007/P-007.dxf": {
+      "status": "PASS",
+      "total": 2,
+      "evidence": {
+        "GEOMETRY": 2
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/P-100/二维工程图/P-008/P-008.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/P-100/二维工程图/P-009/P-009.dxf": {
+      "status": "REVIEW",
+      "total": 3,
+      "evidence": {
+        "UNRESOLVED": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": [
+        "D7",
+        "E6",
+        "F5"
+      ]
+    },
+    "examples/industry/P-100/二维工程图/P-010/P-010.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/P-100/二维工程图/P-100/P-100.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/P-100/二维工程图/P-F/P-F.dxf": {
+      "status": "REVIEW",
+      "total": 4,
+      "evidence": {
+        "GEOMETRY": 2,
+        "UNRESOLVED": 2
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": [
+        "CB",
+        "DA"
+      ]
+    },
+    "examples/industry/P-100/二维工程图/P-W/P-W.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/P-100/罩壳展开/BEND_禁止下机.dxf": {
+      "status": "REVIEW",
+      "total": 0,
+      "evidence": {},
+      "issues": [
+        "no_dimensions"
+      ],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/industry/P-100/罩壳展开/CUT.dxf": {
+      "status": "REVIEW",
+      "total": 0,
+      "evidence": {},
+      "issues": [
+        "no_dimensions"
+      ],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/LUNA-PLATE-001/LUNA-PLATE-001.dxf": {
+      "status": "REVIEW",
+      "total": 8,
+      "evidence": {
+        "PERSISTENT": 1,
+        "GEOMETRY": 3,
+        "UNRESOLVED": 4
+      },
+      "issues": [],
+      "persistent": [
+        {
+          "id": "292",
+          "layout": "Model",
+          "type": 3,
+          "witnesses": [
+            {
+              "point": [
+                68.53553390593272,
+                153.5355339059327,
+                0.0
+              ],
+              "shared_corner": false,
+              "candidates": {
+                "290": [
+                  "radial"
+                ]
+              },
+              "recorded": "290"
+            }
+          ],
+          "failures": [],
+          "review": [],
+          "evidence": "PERSISTENT",
+          "value": 10.0,
+          "native": {
+            "handle": "2AA",
+            "links": [
+              {
+                "slot": 2,
+                "snap": 3,
+                "objects": [
+                  "290"
+                ]
+              }
+            ],
+            "flags": 2
+          },
+          "status": "PASS"
+        }
+      ],
+      "review_ids": [
+        "2D0",
+        "2DD",
+        "2EA",
+        "2F7"
+      ]
+    },
+    "examples/S05/P05.dxf": {
+      "status": "REVIEW",
+      "total": 2,
+      "evidence": {
+        "UNRESOLVED": 2
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": [
+        "2EB",
+        "2FB"
+      ]
+    },
+    "examples/S06-A/二维工程图/FL-100/FL-100.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/S06-A/二维工程图/FL-101/FL-101.dxf": {
+      "status": "PASS",
+      "total": 5,
+      "evidence": {
+        "PERSISTENT": 1,
+        "GEOMETRY": 4
+      },
+      "issues": [],
+      "persistent": [
+        {
+          "id": "297",
+          "layout": "Model",
+          "type": 3,
+          "witnesses": [
+            {
+              "point": [
+                198.7367907514641,
+                201.5001711049186,
+                0.0
+              ],
+              "shared_corner": false,
+              "candidates": {
+                "295": [
+                  "radial"
+                ]
+              },
+              "recorded": "295"
+            }
+          ],
+          "failures": [],
+          "review": [],
+          "evidence": "PERSISTENT",
+          "value": 14.0,
+          "native": {
+            "handle": "2AF",
+            "links": [
+              {
+                "slot": 2,
+                "snap": 3,
+                "objects": [
+                  "295"
+                ]
+              }
+            ],
+            "flags": 2
+          },
+          "status": "PASS"
+        }
+      ],
+      "review_ids": []
+    },
+    "examples/S06-A/二维工程图/FL-102/FL-102.dxf": {
+      "status": "PASS",
+      "total": 5,
+      "evidence": {
+        "PERSISTENT": 1,
+        "GEOMETRY": 4
+      },
+      "issues": [],
+      "persistent": [
+        {
+          "id": "297",
+          "layout": "Model",
+          "type": 3,
+          "witnesses": [
+            {
+              "point": [
+                198.7367907514641,
+                201.5001711049186,
+                0.0
+              ],
+              "shared_corner": false,
+              "candidates": {
+                "295": [
+                  "radial"
+                ]
+              },
+              "recorded": "295"
+            }
+          ],
+          "failures": [],
+          "review": [],
+          "evidence": "PERSISTENT",
+          "value": 14.0,
+          "native": {
+            "handle": "2AF",
+            "links": [
+              {
+                "slot": 2,
+                "snap": 3,
+                "objects": [
+                  "295"
+                ]
+              }
+            ],
+            "flags": 2
+          },
+          "status": "PASS"
+        }
+      ],
+      "review_ids": []
+    },
+    "examples/S06-A/二维工程图/FL-103/FL-103.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/S06-A/二维工程图/FL-104/FL-104.dxf": {
+      "status": "PASS",
+      "total": 5,
+      "evidence": {
+        "GEOMETRY": 5
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/S06-A/二维工程图/FL-105/FL-105.dxf": {
+      "status": "PASS",
+      "total": 2,
+      "evidence": {
+        "GEOMETRY": 2
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/S06-B/二维工程图/FL-100/FL-100.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/S06-B/二维工程图/FL-101/FL-101.dxf": {
+      "status": "PASS",
+      "total": 5,
+      "evidence": {
+        "PERSISTENT": 1,
+        "GEOMETRY": 4
+      },
+      "issues": [],
+      "persistent": [
+        {
+          "id": "297",
+          "layout": "Model",
+          "type": 3,
+          "witnesses": [
+            {
+              "point": [
+                198.7367907514641,
+                201.5001711049186,
+                0.0
+              ],
+              "shared_corner": false,
+              "candidates": {
+                "295": [
+                  "radial"
+                ]
+              },
+              "recorded": "295"
+            }
+          ],
+          "failures": [],
+          "review": [],
+          "evidence": "PERSISTENT",
+          "value": 14.0,
+          "native": {
+            "handle": "2AF",
+            "links": [
+              {
+                "slot": 2,
+                "snap": 3,
+                "objects": [
+                  "295"
+                ]
+              }
+            ],
+            "flags": 2
+          },
+          "status": "PASS"
+        }
+      ],
+      "review_ids": []
+    },
+    "examples/S06-B/二维工程图/FL-102/FL-102.dxf": {
+      "status": "PASS",
+      "total": 5,
+      "evidence": {
+        "PERSISTENT": 1,
+        "GEOMETRY": 4
+      },
+      "issues": [],
+      "persistent": [
+        {
+          "id": "297",
+          "layout": "Model",
+          "type": 3,
+          "witnesses": [
+            {
+              "point": [
+                198.7367907514641,
+                201.5001711049186,
+                0.0
+              ],
+              "shared_corner": false,
+              "candidates": {
+                "295": [
+                  "radial"
+                ]
+              },
+              "recorded": "295"
+            }
+          ],
+          "failures": [],
+          "review": [],
+          "evidence": "PERSISTENT",
+          "value": 14.0,
+          "native": {
+            "handle": "2AF",
+            "links": [
+              {
+                "slot": 2,
+                "snap": 3,
+                "objects": [
+                  "295"
+                ]
+              }
+            ],
+            "flags": 2
+          },
+          "status": "PASS"
+        }
+      ],
+      "review_ids": []
+    },
+    "examples/S06-B/二维工程图/FL-103/FL-103.dxf": {
+      "status": "PASS",
+      "total": 3,
+      "evidence": {
+        "GEOMETRY": 3
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/S06-B/二维工程图/FL-104/FL-104.dxf": {
+      "status": "PASS",
+      "total": 5,
+      "evidence": {
+        "GEOMETRY": 5
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    },
+    "examples/S06-B/二维工程图/FL-105/FL-105.dxf": {
+      "status": "PASS",
+      "total": 2,
+      "evidence": {
+        "GEOMETRY": 2
+      },
+      "issues": [],
+      "persistent": [],
+      "review_ids": []
+    }
+  }
+}

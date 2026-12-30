@@ -2,12 +2,16 @@
 name: solidworks-skill
 description: SOLIDWORKS 零件、装配、非标推料机、焊装夹具、伺服、选型计算书、干涉、Excel BOM 与 AutoCAD 联动出图。Use for SolidWorks modeling, assemblies, mechanical sizing and STEP/IGES/STL or SLDPRT/SLDASM/SLDDRW workflows.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # SOLIDWORKS 建模、装配与工程图
 
 [English workflow guide](references/guide.en.md) · [English matrix](references/functions.en.md)
+
+## 2.1 项目复核
+
+先按 [接口验证](references/interop-check.md) 将实际注册版本与目标程序集核对。对带配合规则的中性装配，检查 [STEP 圆柱面和数量](references/fits.md)。S01、S02、S06 与 LP-21 的理论质量用 mass_basis.py 独立核对密度依据、单位和零件 STEP。实际项目另核供方材质与密度。在 report.json 中读取 fit_readback、native_bom_readback，分别报告实测静态配合与原生表核验情况。原生导出还要看配套 CAD 的 association_checks。存在歧义时列明需人工复核的尺寸。
 
 ## 入口选择
 

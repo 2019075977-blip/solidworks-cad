@@ -1,5 +1,25 @@
 # 更新日志 / Changelog
 
+## v2.1.0　2026-12-30
+
+### 中文
+
+- 2019 与 2022 至 2026 六个年版的 12 份 SOLIDWORKS 接口程序集通过签名检查。两个 C# 源文件各编译六次，12 次离线参数验证通过。
+- A、B 版法兰各实测 20 组静态配合关系。增加原生清单与设计 BOM 的文件名、配置和数量对账。新增 LP-21 安装板 STEP、Excel 与输入参数。
+- 新增名义钢材密度来源和 5 组 STEP 体积与 BOM 质量复算。真实材料证明、原生三类文件、运动配合与原生明细表仍需工作站实测。
+- 原表独立实测从 80 分提高至 86 分。62 项单元测试全部通过，联合验收 13 项通过、1 项待 SOLIDWORKS 实机。当前保留 9 分原生 SW、2 分项目批准模板、2 分真人审批操作及 1 分 AutoCAD 2025 实机的缺口。
+- 独立安装请选择对应的 skill.zip。联合包包含两套源码、复评表、验收脚本和脱敏样图。公开样本省略带工作站信息的 DWG、IGES。旧目录存在时先备份并核对个人修改。
+
+### English
+
+- Verified all twelve signed SOLIDWORKS interop assemblies for 2019 and 2022–2026. Compiled two C# sources per year and validated twelve offline plans.
+- Measured 20 static fit relationships per flange variant. Added top-level BOM reconciliation for file names, configurations and counts, plus the LP-21 STEP and Excel sample.
+- Added a traceable nominal steel density and reconciled five sets of STEP volumes against their BOM masses. Material certification, native documents, solved mates and the drawing BOM remain pending.
+- GPT-6-Luna independently awarded 86/100, up from 80. All 62 unit tests passed. The joint run passed 13 checks and skipped one native SOLIDWORKS test. Outstanding evidence covers native SOLIDWORKS operation (9 points), project template approval (2), human approval and rejection (2), and AutoCAD 2025 host operation (1).
+- Use the individual skill ZIP for one installation. The joint ZIP includes both source trees, the scorecard, tests and sanitized samples. Original DWG and IGES containing workstation metadata stay local. Back up custom changes before updating.
+
+[中文教程](https://github.com/2019075977-blip/solidworks-cad/blob/v2.1.0/docs/tutorial.md) · [English tutorial](https://github.com/2019075977-blip/solidworks-cad/blob/v2.1.0/docs/tutorial.en.md) · [逐项复查](https://github.com/2019075977-blip/solidworks-cad/blob/v2.1.0/docs/review.zh.md) · [Independent results](https://github.com/2019075977-blip/solidworks-cad/blob/v2.1.0/docs/validation.en.md)
+
 ## v2.0.0　2026-12-30
 
 ### 中文

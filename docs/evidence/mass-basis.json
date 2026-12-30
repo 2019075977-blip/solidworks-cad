@@ -1,0 +1,180 @@
+{
+  "S01": {
+    "checked": [
+      {
+        "part": "PL-201",
+        "volume_mm3": 210571.327895,
+        "mass_kg": 1.65298492397575,
+        "qty": 1,
+        "sha256": "9b2d5fecce0e94f52a654c36065dd720a3e8b101a4b9ed72a616b6402407d129"
+      }
+    ],
+    "project": "PL-200",
+    "kg": 1.652984924,
+    "scope": "THEORETICAL_ONLY",
+    "release": "HOLD",
+    "basis": {
+      "scope": "TEACHING_ONLY",
+      "kg_per_m3": 7850,
+      "unit": "kg/m3",
+      "material_basis": "名义钢材，等密度教学假设。材质证明、牌号和热处理待项目确认。",
+      "reference": "https://orangebook.arcelormittal.com/explanatory-notes/cold-formed-sections/dimensions-of-sections",
+      "reference_use": "ArcelorMittal Orange Book, density assumption for theoretical steel section mass. Not material certification."
+    }
+  },
+  "S02": {
+    "checked": [
+      {
+        "part": "S-121",
+        "volume_mm3": 156187.420366,
+        "mass_kg": 1.2260712498731,
+        "qty": 1,
+        "sha256": "f1cd06d77dc8a94bf3224a83ba67b862edb4d8a3b1cd4eab931d4e174dceeca1"
+      },
+      {
+        "part": "S-122",
+        "volume_mm3": 39834.075379,
+        "mass_kg": 0.31269749172515,
+        "qty": 1,
+        "sha256": "d90cf968e37fc6e475f064353e26182b6ba5fa0dad528961f10e1ae793efcc52"
+      }
+    ],
+    "project": "S-120",
+    "kg": 1.538768742,
+    "scope": "THEORETICAL_ONLY",
+    "release": "HOLD",
+    "basis": {
+      "scope": "TEACHING_ONLY",
+      "kg_per_m3": 7850,
+      "unit": "kg/m3",
+      "material_basis": "名义钢材，等密度教学假设。材质证明、牌号和热处理待项目确认。",
+      "reference": "https://orangebook.arcelormittal.com/explanatory-notes/cold-formed-sections/dimensions-of-sections",
+      "reference_use": "ArcelorMittal Orange Book, density assumption for theoretical steel section mass. Not material certification."
+    }
+  },
+  "S06-A": {
+    "checked": [
+      {
+        "part": "FL-101",
+        "volume_mm3": 327102.627092,
+        "mass_kg": 2.5677556226722,
+        "qty": 1,
+        "sha256": "d934c82757c93adb1856b91d959d42a8fe1cec6a47fe17bcb3466a8959990ac4"
+      },
+      {
+        "part": "FL-102",
+        "volume_mm3": 196261.576255,
+        "mass_kg": 1.54065337360175,
+        "qty": 1,
+        "sha256": "5ceaa69ee04908af4b1b35c902a6f1d25eebafbf732d826129eb986020f0f2fe"
+      },
+      {
+        "part": "FL-103",
+        "volume_mm3": 16876.635735,
+        "mass_kg": 0.13248159051975,
+        "qty": 1,
+        "sha256": "6de7dd156d8b4047436225dd21184ab91181ab27d9d4218d080d89480101f48e"
+      },
+      {
+        "part": "FL-104",
+        "volume_mm3": 83184.221255,
+        "mass_kg": 0.65299613685175,
+        "qty": 1,
+        "sha256": "27fa19ee8d5fcb093046d34018f4ba0ce95becf05d293d3b8fe36641871f40ac"
+      },
+      {
+        "part": "FL-105",
+        "volume_mm3": 5982.849049,
+        "mass_kg": 0.04696536503465,
+        "qty": 6,
+        "sha256": "81298c5afc7ce8c8fcbbbc129b9eb3296eff9c57a867a1bf9533ac6cc0e05077"
+      }
+    ],
+    "project": "FL-100",
+    "kg": 5.175678914,
+    "scope": "THEORETICAL_ONLY",
+    "release": "HOLD",
+    "basis": {
+      "scope": "TEACHING_ONLY",
+      "kg_per_m3": 7850,
+      "unit": "kg/m3",
+      "material_basis": "名义钢材，等密度教学假设。材质证明、牌号和热处理待项目确认。",
+      "reference": "https://orangebook.arcelormittal.com/explanatory-notes/cold-formed-sections/dimensions-of-sections",
+      "reference_use": "ArcelorMittal Orange Book, density assumption for theoretical steel section mass. Not material certification."
+    }
+  },
+  "S06-B": {
+    "checked": [
+      {
+        "part": "FL-101",
+        "volume_mm3": 327102.627092,
+        "mass_kg": 2.5677556226722,
+        "qty": 1,
+        "sha256": "3c6bf6f544ef17307bec4361cabea9e4ee10d7dd85df4044145ee6055cebd2b3"
+      },
+      {
+        "part": "FL-102",
+        "volume_mm3": 196261.576255,
+        "mass_kg": 1.54065337360175,
+        "qty": 1,
+        "sha256": "817b83654b6e1a334366f38babe03456c1ed0d24dd1b145bf1074eb33c478169"
+      },
+      {
+        "part": "FL-103",
+        "volume_mm3": 25314.953603,
+        "mass_kg": 0.19872238578355,
+        "qty": 1,
+        "sha256": "fc348adaf7bc0547b9da956f1246b7e19d017fd701f55c67c066c22af699c842"
+      },
+      {
+        "part": "FL-104",
+        "volume_mm3": 86288.177629,
+        "mass_kg": 0.67736219438765,
+        "qty": 1,
+        "sha256": "f096a2f79c99623b99ee54401de02abbe0f6eea50ba5fcdf100775b1d0418ec7"
+      },
+      {
+        "part": "FL-105",
+        "volume_mm3": 6281.991502,
+        "mass_kg": 0.0493136332907,
+        "qty": 6,
+        "sha256": "e43e4b295d0caab31dbb0dc504b466ee07db0195d999484d472ee9d885e4d521"
+      }
+    ],
+    "project": "FL-100",
+    "kg": 5.280375376,
+    "scope": "THEORETICAL_ONLY",
+    "release": "HOLD",
+    "basis": {
+      "scope": "TEACHING_ONLY",
+      "kg_per_m3": 7850,
+      "unit": "kg/m3",
+      "material_basis": "名义钢材，等密度教学假设。材质证明、牌号和热处理待项目确认。",
+      "reference": "https://orangebook.arcelormittal.com/explanatory-notes/cold-formed-sections/dimensions-of-sections",
+      "reference_use": "ArcelorMittal Orange Book, density assumption for theoretical steel section mass. Not material certification."
+    }
+  },
+  "LP-21": {
+    "checked": [
+      {
+        "part": "LP-21-01",
+        "volume_mm3": 282571.327895,
+        "mass_kg": 2.21818492397575,
+        "qty": 1,
+        "sha256": "fd1916d9a672aeb9080d362398a32ca26ac36d8c0e1f9c084c594c36704f88d5"
+      }
+    ],
+    "project": "LP-21",
+    "kg": 2.218184924,
+    "scope": "THEORETICAL_ONLY",
+    "release": "HOLD",
+    "basis": {
+      "scope": "TEACHING_ONLY",
+      "kg_per_m3": 7850,
+      "unit": "kg/m3",
+      "material_basis": "名义钢材，等密度教学假设。材质证明、牌号和热处理待项目确认。",
+      "reference": "https://orangebook.arcelormittal.com/explanatory-notes/cold-formed-sections/dimensions-of-sections",
+      "reference_use": "ArcelorMittal Orange Book, density assumption for theoretical steel section mass. Not material certification."
+    }
+  }
+}

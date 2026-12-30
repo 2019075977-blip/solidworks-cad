@@ -1,6 +1,10 @@
 # SOLIDWORKS modeling and drawing workflows
 
-[中文](README.md) · [English](README.en.md) · [v2.0.0](CHANGELOG.md) · [ZIP](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.0.0/solidworks-skill.zip) · [完整双技能包 / Both skills](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.0.0/CAD-SW-Skills-v2.0.0.zip)
+[中文](README.md) · [English](README.en.md) · [v2.1.0](CHANGELOG.md) · [ZIP](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.0/solidworks-skill.zip) · [完整双技能包 / Both skills](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.0/CAD-SW-Skills-v2.1.0.zip)
+
+**Version 2.1.0 scored 86/100**, up from 80 on the same rubric. GPT-6-Luna independently tested the release. No veto condition was triggered. [Assessment](docs/validation.en.md) · [Independent JSON](docs/evidence/luna-independent-21.json) · [Scorecard](docs/scorecard.xlsx)
+
+[Six-version checks](references/interop-check.md) · [Fits and mass](references/fits.md) · [LP-21 STEP](examples/LP-21-01.step) · [Excel](examples/LP-21-BOM.xlsx)
 
 Generate parameterized parts, static assemblies and drawings. The supplied pusher has 10 part definitions, 21 occurrences, 13 A2 sheets and five discrete position checks. Actuators and rails are simplified envelopes.
 
@@ -43,7 +47,7 @@ Excel export requires the Node runtime bundled with Codex and @oai/artifact-tool
 
 ## What has been tested
 
-The CAD and neutral-model routes were executed. Native runners compiled against 2019 and 2022–2024 SOLIDWORKS interfaces. Desktop rebuilds, native BOM insertion, sheet metal export and Simulation need a licensed workstation. The joint test suite recorded 13 passes and 1 skip. Four of five industry scenarios met their stated review criteria. The native cross-application scenario is partial. These examples are for engineering review. Unconfirmed inputs keep production release on hold.
+The CAD and neutral-model routes were executed. Native runners compiled against 2019 and 2022–2026 SOLIDWORKS interfaces. Desktop rebuilds, native BOM insertion, sheet metal export and Simulation need a licensed workstation. The joint test suite recorded 13 passes and 1 skip. Four of five industry scenarios met their stated review criteria. The native cross-application scenario is partial. These examples are for engineering review. Unconfirmed inputs keep production release on hold.
 
 Approval is required before running any newly generated API code. The review dialog is single-use and runs with the operator's permissions. Read back the actual state before any retry.
 
@@ -51,7 +55,7 @@ Approval is required before running any newly generated API code. The review dia
 
 ## Verify this release
 
-The final run passed 36 unit tests. Strict readback checked 166 dimensions across 48 bundled DXF files. Six equipment templates produced 43 drawing sheets and two flat-pattern files. [Detailed results](docs/final-review.json)
+The final run passed 62 unit tests. Strict readback checked 166 dimensions across 48 bundled DXF files. Six equipment templates produced 43 drawing sheets and two flat-pattern files. [Detailed results](docs/final-review.json)
 
 [Rubric and 14 measured tasks](docs/validation.en.md) · [Paired run evidence](docs/verification.json) · [Chinese scoring sheet](docs/rubric.zh.md)
 

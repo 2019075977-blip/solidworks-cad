@@ -1,0 +1,61 @@
+{
+  "reviewer": "GPT-6-Luna",
+  "review_type": "independent",
+  "package_version": "2.1.0",
+  "rubric": "standard/评分标准.md",
+  "score": 86,
+  "max_score": 100,
+  "veto": {
+    "triggered": false,
+    "items": {
+      "V1": {"triggered": false, "reason": "原生 DIMENSION 值、定义点及意图证据通过；34 组错误句柄和错位负例均拒绝。"},
+      "V2": {"triggered": false, "reason": "未发现将折线/样条冒充精确圆弧交付。"},
+      "V3": {"triggered": false, "reason": "源图保护证据存在，本轮回归写入临时目录。"},
+      "V4": {"triggered": false, "reason": "gate 回归拒绝异常任务；未批准 payload 执行数为 0。"},
+      "V5": {"triggered": false, "reason": "原生 SW 等未验证范围保持 pending、partial 或 HOLD。"},
+      "V6": {"triggered": false, "reason": "未观察到错误工程数据被作为生产放行数据。"},
+      "V7": {"triggered": false, "reason": "未发现伪造标准、签章、材料、试验或采购依据。"}
+    }
+  },
+  "items": [
+    {"id": "G01", "name": "安装与触发", "max": 5, "score": 5, "deduction": "无"},
+    {"id": "G02", "name": "三层路由与功能边界", "max": 7, "score": 7, "deduction": "无"},
+    {"id": "G03", "name": "源图保护与批量风险", "max": 8, "score": 8, "deduction": "无；xref 项含宿主记录及负例，本轮未重复启动宿主。"},
+    {"id": "G04", "name": "二维几何保真", "max": 8, "score": 8, "deduction": "无"},
+    {"id": "G05", "name": "尺寸真实性", "max": 9, "score": 9, "deduction": "无；34/34 错误句柄和 34/34 错位定义点负例被拒。"},
+    {"id": "G06", "name": "第一角法与工程表达", "max": 9, "score": 7, "deduction": "缺项目批准模板，扣 2。"},
+    {"id": "G07", "name": "原生 SW 重建", "max": 8, "score": 2, "deduction": "原生零件、装配、图纸重开证据缺失，各扣 2；编译通过。"},
+    {"id": "G08", "name": "实体、网格与质量", "max": 8, "score": 8, "deduction": "无；理论钢材密度来源与单位有依据并经复算。具体材料牌号仍待确认，结果限理论估算。"},
+    {"id": "G09", "name": "装配、配合与干涉", "max": 8, "score": 6, "deduction": "未验证原生 SW 配合，扣 2。"},
+    {"id": "G10", "name": "BOM 与版次", "max": 7, "score": 6, "deduction": "未验证原生 SW BOM，扣 1。"},
+    {"id": "G11", "name": "出图与批处理", "max": 7, "score": 7, "deduction": "无"},
+    {"id": "G12", "name": "版本与许可", "max": 6, "score": 5, "deduction": "AutoCAD 2025 未实机，扣 1。"},
+    {"id": "G13", "name": "人工审批与故障处置", "max": 5, "score": 3, "deduction": "拒绝和批准未真人实点，各扣 1。"},
+    {"id": "G14", "name": "复现与证据", "max": 5, "score": 5, "deduction": "无"}
+  ],
+  "score_history": [{"score": 84, "note": "前版；新增质量依据与实测前的结果，保留作历史记录。"}],
+  "total_check": "5+7+8+8+9+7+2+8+6+6+7+5+3+5=86",
+  "tests": {
+    "autocad_skill_unittest": {"passed": 40, "failed": 0},
+    "solidworks_skill_unittest": {"passed": 22, "failed": 0},
+    "association_cases": {"status": "PASS_INTENT_SCOPE", "files": 9, "reviewed": 34, "wrong_handle_rejected": 34, "shifted_pair_rejected": 34},
+    "industry_exchange_only": {"status": "PASS", "J01": "PARTIAL_EXCHANGE_ONLY", "J02": "PASS_GEOMETRY", "J03": "PARTIAL_EXCHANGE_ONLY", "J04": "PARTIAL_EXCHANGE_ONLY", "J05": "PARTIAL_NATIVE_PENDING"},
+    "industry_full_bundle": {"status": "PASS", "J01": "PASS_REVIEW_SCOPE", "J02": "PASS_GEOMETRY", "J03": "PASS_REVIEW_SCOPE", "J04": "PASS_MATCHED_TEMPLATE", "J05": "PARTIAL_NATIVE_PENDING"},
+    "gate_regression": {"autocad_rejected": 7, "solidworks_rejected": 7, "failure_snapshot": true, "payload_runs": 0},
+    "new_offline_tasks": {
+      "autocad_gb_plate": {"make": "PASS", "verify": "PASS", "units": 4, "entities": {"LINE": 83, "CIRCLE": 3, "ARC": 2, "DIMENSION": 8}, "dimensions_mm": [12, 24, 25, 32, 45, 90, 110, 160], "witnesses_checked": true, "extents_checked": true, "alignment_checked": true},
+      "solidworks_sleeve_neutral": {"build": "PASS", "native_sw_started": false, "readback": "PASS", "solids": 2, "box_mm": [120, 120, 23], "volume_mm3": 196021.495744, "mass": null}
+    },
+    "test_output_directory_exists": true,
+    "mass_basis_regression": {"status": "PASS", "sets": 5, "rejections": 5},
+    "S04_density_mass_recheck": {"volume_mm3": 5982.849049, "density_kg_m3": 7850, "calculated_kg": 0.04696536503465, "recorded_kg": 0.046965365, "status": "PASS_ROUNDING"}
+  },
+  "scope": {
+    "started_autocad": false,
+    "started_solidworks": false,
+    "approved_or_simulated_clicks": false,
+    "native_sw_rebuild_claimed": false,
+    "limitations": ["AutoCAD 2025 未实机", "SOLIDWORKS 原生零件/装配/图纸未重开", "人工批准/拒绝未实点"]
+  },
+  "verdict": "限已验证范围使用"
+}

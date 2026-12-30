@@ -24,11 +24,11 @@
 
 | 年版 | 主号 | 版本特性与决策 | 本包验证 |
 |---|---:|---|---|
-| [2022](https://help.solidworks.com/2022/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IPrimaryMemberFacePlaneIntersectionFeatureData~SetParameterFaces.html) | 30 | 基线选用 OpenDoc6、FeatureExtrusion3、AddComponents3、SaveAs。避免依赖更新版本的定义对象 | 使用 30.5.1 签名接口库编译和解析 A/B 任务 |
+| [2022](https://help.solidworks.com/2022/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IPrimaryMemberFacePlaneIntersectionFeatureData~SetParameterFaces.html) | 30 | 基线选用 OpenDoc6、FeatureExtrusion3、AddComponents3、SaveAs。避免依赖更新版本的定义对象 | 使用 30.5.0.49 签名接口库编译和解析 A/B 任务 |
 | [2023](https://help.solidworks.com/2023/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IMateControllerFeatureData~Initialize.html) | 31 | 新配合控制器初始化等接口按可用性选择。共享流程仍按固定变换定位 | 31.5.0 编译与参数验证 |
 | [2024](https://help.solidworks.com/2024/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ICutListItem~CustomPropertyManager.html) | 32 | 可按新切割清单接口取属性。部分向前两版另存需有效订阅和兼容性检查。本包默认当前版本，不自动降版 | 32.1.0 编译与参数验证。另有 2019 的 27.3.0 兼容性回归 |
-| [2025](https://help.solidworks.com/2025/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IRenderMaterial~KnurlAngle.html) | 33 | 新外观属性和增量接口仅在匹配类型库中使用。需 33.x 程序集复编，重测模板、属性和导出 | 仅官方接口资料，未编译、未运行 |
-| [2026](https://help.solidworks.com/2026/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.DAssemblyDocEvents_SolidBodyFolderReorderNotifyEventHandler.html) | 34 | 新装配事件和 SP 差异应能力探测。验证当前及前版另存设置，禁止自动替用户改默认版本 | 仅官方接口资料，未编译、未运行 |
+| [2025](https://help.solidworks.com/2025/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IRenderMaterial~KnurlAngle.html) | 33 | 新外观属性和增量接口仅在匹配类型库中使用。需 33.x 程序集复编，重测模板、属性和导出 | 33.0.0.5050 验签、双源码编译及 A/B 参数通过，桌面待验 |
+| [2026](https://help.solidworks.com/2026/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.DAssemblyDocEvents_SolidBodyFolderReorderNotifyEventHandler.html) | 34 | 新装配事件和 SP 差异应能力探测。验证当前及前版另存设置，禁止自动替用户改默认版本 | 34.1.0.140 验签、双源码编译及 A/B 参数通过，桌面待验 |
 
 原生建模在这五个版本均未实机验证。若签名或警告枚举变动，优先编译期分支、最低公共接口和小样回归。若 API 不存在，按授权评估 GUI 或原生宏，不能静默改模型语义。无主程序时采用 Open CASCADE 的 STEP、IGES、STL 路径。已有 SLDPRT、SLDASM、SLDDRW 没有可用原生宿主时，保留原件并列明缺项，不伪造文件。3DEXPERIENCE、Document Manager、PDM、Simulation、Motion、Toolbox、Routing 和其他附加模块各有独立能力与授权条件，不由普通桌面 COM 注册推断。
 

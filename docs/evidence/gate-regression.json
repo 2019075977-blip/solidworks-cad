@@ -1,0 +1,74 @@
+{
+  "autocad-skill": {
+    "rejected": [
+      {
+        "case": "code",
+        "reason": "代码摘要改变或路径被重定向"
+      },
+      {
+        "case": "backup",
+        "reason": "输入、备份或副本已改变"
+      },
+      {
+        "case": "work",
+        "reason": "输入、备份或副本已改变"
+      },
+      {
+        "case": "extra",
+        "reason": "额外工作文件"
+      },
+      {
+        "case": "expired",
+        "reason": "审阅计划已过期，请回读现状并重新拟定"
+      },
+      {
+        "case": "output",
+        "reason": "输出目录不为空"
+      },
+      {
+        "case": "replay",
+        "reason": "一次性计划已消费，先看状态和副本，禁止重放"
+      }
+    ],
+    "failure_snapshot_fixture": true,
+    "payload_runs": 0,
+    "runner_sha256": "0721d50781118e141a6c9b9a223938862272d68c1ad0bc39b43b19a1b0db928f",
+    "real_clicks": "separate manual test"
+  },
+  "solidworks-skill": {
+    "rejected": [
+      {
+        "case": "code",
+        "reason": "代码摘要改变或路径被重定向"
+      },
+      {
+        "case": "backup",
+        "reason": "输入、备份或副本已改变"
+      },
+      {
+        "case": "work",
+        "reason": "输入、备份或副本已改变"
+      },
+      {
+        "case": "extra",
+        "reason": "额外工作文件"
+      },
+      {
+        "case": "expired",
+        "reason": "审阅计划已过期，请回读现状并重新拟定"
+      },
+      {
+        "case": "output",
+        "reason": "输出目录不为空"
+      },
+      {
+        "case": "replay",
+        "reason": "一次性计划已消费，先看状态和副本，禁止重放"
+      }
+    ],
+    "failure_snapshot_fixture": true,
+    "payload_runs": 0,
+    "runner_sha256": "0721d50781118e141a6c9b9a223938862272d68c1ad0bc39b43b19a1b0db928f",
+    "real_clicks": "separate manual test"
+  }
+}

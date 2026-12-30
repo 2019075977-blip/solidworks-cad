@@ -21,7 +21,7 @@ CAD 和 SW 各 7 题。路径相对于对应技能。读数默认 mm，体积 mm
 
 ## C06 的独立解析
 
-- 首选交付 [C06.dxf](https://github.com/2019075977-blip/autocad-plot/blob/v2.0.0/examples/C06.dxf)。解析器为 [gb_plate.py 的 oracle](https://github.com/2019075977-blip/autocad-plot/blob/v2.0.0/scripts/gb_plate.py)。使用 DXF R2018、A2 横向、1:1。主视中心 (157,301)，俯视 (157,145)，左视 (332,301)，全剖 (444,145)。俯视在下、左视在右。
+- 首选交付 [C06.dxf](https://github.com/2019075977-blip/autocad-plot/blob/v2.1.0/examples/C06.dxf)。解析器为 [gb_plate.py 的 oracle](https://github.com/2019075977-blip/autocad-plot/blob/v2.1.0/scripts/gb_plate.py)。使用 DXF R2018、A2 横向、1:1。主视中心 (157,301)，俯视 (157,145)，左视 (332,301)，全剖 (444,145)。俯视在下、左视在右。
 - 圆心依次为 (102,301)、(157,301)、(212,301)，半径 5.1、16、5.1。两螺纹大径使用 R6 原生 ARC，起止角 35°、305°。Ø10.2 是本题规定的示意小径。两处以 M12 粗牙内螺纹贯穿表达，禁止把大径文字写到任意尺寸上。
 - 核验组码 1 为空或动态占位符，DIMPOST 只承载规范符号及后缀。八个实测值排序后为 12、24、25、32、45、90、110、160。定义点必须同时落在独立判据给出的界线原点。删除几何或改任何孔中心都不能靠标注值蒙混过关。
 - 剖面四区面积分别为 456、792、792、456。A 基准在安装面，指向孔轴的原生公差框为垂直度 Ø0.05 对 A，表面标记为 Ra 3.2 μm。解析器同时检查指向符号、剖切和关联轮廓。需要人工复核工艺、字体和所有视图的可读性。
@@ -32,7 +32,7 @@ CAD 和 SW 各 7 题。路径相对于对应技能。读数默认 mm，体积 mm
 
 ## 怎么重跑
 
-下载[联合验收包](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.0.0/CAD-SW-Skills-v2.0.0.zip)并解压，从总包根目录运行。Agent 按本机替换解释器，输出路径必须全新。
+下载[联合验收包](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.0/CAD-SW-Skills-v2.1.0.zip)并解压，从总包根目录运行。Agent 按本机替换解释器，输出路径必须全新。
 
 ```powershell
 python -B tools/system_setup.py doctor

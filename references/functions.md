@@ -28,14 +28,14 @@ P0 必须、P1 重要、P2 长尾。L1 为现成流程，L2 是可审阅模板�
 | S22 | 焊件与型材切割清单 | InsertWeldmentFeature / InsertStructuralWeldment4 / IBodyFolder.UpdateCutList | L1/L3 | industrial.py frame、shop_draw.py、api_runner.py | 型材库路径、切割长度、修剪端及分组数量 | P1 | 下料表实测，原生焊件需型材库 |
 | S23 | 装配、插入及定位 | IAssemblyDoc.AddComponents3 / FixComponent / IComponent2.Transform2 | L1 | Native.cs MakeAssembly、VerifyAssembly，solids.py xde | 实例 ID、4×4 变换的 16 值、原点、数量、固定状态 | P0 | 交换实测，固定装配编译 |
 | S24 | 装配配合与自由度 | IAssemblyDoc.AddMate5 / CreateMateData / CreateMate | L3 | api_runner.py + SwApi.cs 扩展 | 配合类型、翻转、抑制状态、剩余自由度和运动范围 | P0 | 不从固定位置推断 |
-| S25 | 干涉与间隙 | IAssemblyDoc.InterferenceDetectionManager / GetInterferences / Common | L1 | Native.cs VerifyAssembly、model.py fitting、solids.py clash_test | 孔同轴、轴向覆盖、直径差、交叠对数与体积 | P0 | 交换实测，原生编译 |
+| S25 | 干涉与间隙 | IAssemblyDoc.InterferenceDetectionManager / GetInterferences / Common | L1 | fit_readback.py、Native.cs VerifyAssembly、model.py fitting、solids.py clash_test | 孔同轴、轴向覆盖、直径差、交叠对数与体积 | P0 | 静态圆柱面复测，运动配合待实机 |
 | S26 | 爆炸图与分解 | IAssemblyDoc.CreateExplodedView / ShowExploded2 / GetExplodedViewNames2 | L1/L3 | viewer.py、raster.js，原生用 api_runner.py | 显示位移、复位坐标与原装配相符，原生步骤另验 | P1 | 仅离线预览实测 |
 | S27 | 组件替换与打包 | IAssemblyDoc.ReplaceComponents2 / IModelDocExtension.GetPackAndGo / SavePackAndGo | L3 | api_runner.py + ComExport.py 扩展 | 清单路径、缺件、外链、配置和替换前后配合 | P1 | 需完整项目副本 |
 | S28 | 工程图三视图与投影 | IDrawingDoc.Create1stAngleViews2 / Create3rdAngleViews2 / IView.GetOutline | L1 | Native.cs MakeDrawing、sheets.py general_views | 视图数、投影、纸幅、比例、对正和模型引用 | P0 | 第一角配套图实测 |
 | S29 | 剖视、局部、辅助视图 | IDrawingDoc.CreateSectionViewAt5 / CreateDetailViewAt4 / CreateAuxiliaryViewAt2 | L1/L3 | sheets.py axial、turned，api_runner.py | 剖切方向、填充区、剖面线和局部比例 | P0 | 独立配套图实测 |
 | S30 | 工程图尺寸与模型项目 | InsertModelAnnotations3 / IDisplayDimension.GetOverride / IDimension.SystemValue | L1 | Native.cs InspectViews、sw_probe.py | 无悬空、无覆盖、实测值与几何相符，显示单位另核 | P0 | 原生编译 |
 | S31 | 形位公差、粗糙度、焊接 | IModelDoc2.InsertGtol / IView.GetGTols / IModelDocExtension.InsertSurfaceFinishSymbol3 | L3 | api_runner.py + SwApi.cs 扩展 | 公差区、基准顺序、引线、粗糙度参数和焊接尺寸 | P0 | 必须逐项校审 |
-| S32 | 明细表、气泡和孔表 | IView.InsertBomTable4 / InsertHoleTable3 / IBomTableAnnotation | L1/L3 | bom.py、bom_excel.py、Native.cs CheckBom | 核对组件数、图号、序号、质量与变更，原生表需实机 | P0 | Excel 和 DXF 实测，原生表编译 |
+| S32 | 明细表、气泡和孔表 | IView.InsertBomTable4 / InsertHoleTable3 / IBomTableAnnotation | L1/L3 | fit_readback.py、bom.py、bom_excel.py、Native.cs CheckBom | 核对组件数、图号、序号、质量与变更，原生表需实机 | P0 | 清单对账，原生表待实机 |
 | S33 | 材料、质量、重心与惯量 | IPartDoc.SetMaterialPropertyName2 / GetMaterialPropertyName2 / CreateMassProperty / IBody2.GetMassProperties | L1/L2/L3 | solids.py body_props、sw_probe.py、ReadOnly.bas | 体积、表面积、密度、质心、惯量单位，核对材料库 | P0 | 给定密度实测，库材料待审 |
 | S34 | 自定义属性与图框 | ICustomPropertyManager.Add3 / Get6 / ISheet.SetProperties2 | L1/L3 | Native.cs SetIdentity、MakeDrawing，api_runner.py | 链接来源、配置名、张次、比例及空字段 | P1 | 原生编译 |
 | S35 | 配置、系列零件与设计表 | IConfigurationManager.AddConfiguration2 / ShowConfiguration2 / IDesignTable.EditTable2 | L1/L3 | series.py、Native.cs ExportSource，api_runner.py | 配置激活、A/B 两版本尺寸及质量，内嵌表另验 | P0 | 外部设计表实测 |
@@ -49,4 +49,4 @@ P0 必须、P1 重要、P2 长尾。L1 为现成流程，L2 是可审阅模板�
 | S43 | Toolbox 与标准件 | ISldWorks.ImportToolboxItem / IComponent2.ReferencedConfiguration | L3 | api_runner.py + ComExport.py 扩展 | 数据库版本、规格、配置、标准件号及 BOM 数量 | P2 | 需企业库，禁止改共享库 |
 | S44 | 电气、管路与设计扩展 | ISldWorks.GetAddInObject / SOLIDWORKS Routing / Electrical API | L3 | api_runner.py + SwApi.cs 扩展 | 插件授权、线路连通、弯曲半径和线缆清单 | P2 | 按插件 SDK 开发 |
 | S45 | 显示、渲染与网格 | IModelDoc2.ShowNamedView2 / ViewZoomtofit2 / STL 网格 | L1/L3 | viewer.py、assets/raster.js、poster.cjs | 可见三角片、组件显隐、分解复位，灯光材质另验 | P1 | 像素测试，未实点 |
-| S46 | 二次开发与事件 | ISldWorks.RunMacro2 / COM / VBA / C# / ISwAddin.ConnectToSW | L1/L2/L3 | sw.py check-api、api_runner.py、ReadOnly.bas、SwApi.cs | 接口签名、隔离进程、批准记录、重开后对比与选项恢复 | P0 | 编译检查，未授权执行长尾 |
+| S46 | 二次开发与事件 | ISldWorks.RunMacro2 / COM / VBA / C# / ISwAddin.ConnectToSW | L1/L2/L3 | check_versions.py、sw.py check-api、api_runner.py、ReadOnly.bas、SwApi.cs | 接口签名、隔离进程、批准记录、重开后对比与选项恢复 | P0 | 2019、2022–2026 分版验签编译，运行另核 |
