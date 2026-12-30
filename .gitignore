@@ -30,3 +30,11 @@ dist/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Development output
+outputs/
+*.inspect.ndjson
+*.igs
+*.iges
+*.sldbomtbt
+*.log.json

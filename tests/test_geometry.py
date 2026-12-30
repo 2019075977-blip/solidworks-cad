@@ -25,8 +25,11 @@ class Parameters(unittest.TestCase):
         self.assertAlmostEqual(model["assembly_volume"],659322.154634,5)
 
     def test_tutorial_plate(self):
-        text=(ROOT/"docs/tutorial.md").read_text(encoding="utf8")
-        sample=json.loads(re.search(r"~~~json\s+(.+?)\s*~~~",text.replace(chr(96),"~"),re.S)[1])
+        sample=example("tutorial-plate")
+        page=ROOT/"docs/tutorial.md"
+        if page.is_file():
+            text=page.read_text(encoding="utf8")
+            self.assertEqual(sample,json.loads(re.search(r"~~~json\s+(.+?)\s*~~~",text.replace(chr(96),"~"),re.S)[1]))
         p=normalize(sample)["parts"][0]
         self.assertEqual(p["min_web"],14)
         self.assertAlmostEqual(p["volume"],(200*120-4*math.pi*6**2)*12)

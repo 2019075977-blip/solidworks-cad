@@ -4,3 +4,6 @@
 *.step binary
 *.stl binary
 *.gif binary
+*.xlsx binary
+*.dxf binary
+*.cmd text eol=crlf

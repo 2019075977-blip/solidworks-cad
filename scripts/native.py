@@ -87,11 +87,28 @@ def verify(results,dest,plan):
     need(results.get("success") and results["options_restored"],"原生任务未完成 "+str(results.get("error")))
     models,drawings=expected(plan)
     files={x.lower() for x in results["files"]}
+    if plan.get("flat"):
+        from flat_check import inspect_flat
+        base=Path(plan["source"]).stem
+        results["flat_report"]=inspect_flat(dest/(base+"-CUT.dxf"),dest/(base+"-BEND-REFERENCE.dxf"))
+        return
     for ident,kind in models:
+        if kind==".sldasm":
+            rows=load(dest/(ident+"-native-bom.json"))
+            need(rows and all(r["quantity"]>0 and r["part"] for r in rows),"原生 BOM 为空或数量异常")
+            results["native_bom"]=rows
+            if "source" not in plan:
+                from collections import Counter
+                counts=Counter()
+                for r in rows:
+                    counts[Path(r["part"]).stem]+=r["quantity"]
+                need(counts==Counter(i["part"] for i in plan["items"]),"原生 BOM 数量与任务不符")
         if "source" not in plan:
             need(ident.lower()+kind in files,f"缺少原生模型 {ident}")
         if not plan.get("only_native"):
             need({ident.lower()+".step",ident.lower()+".stl"}<=files,f"缺少 STEP 或 STL {ident}")
+            if plan.get("iges"):
+                need(ident.lower()+".igs" in files,"缺少 IGES "+ident)
     for ident in drawings:
         if "source" not in plan or plan.get("make_drawing"):
             need(ident.lower()+".slddrw" in files,f"缺少原生工程图 {ident}")
@@ -116,6 +133,19 @@ def verify(results,dest,plan):
             need(head.startswith(bytes.fromhex("D0CF11E0A1B11AE1")),f"原生文件头异常 {leaf}")
         elif ext==".step":
             need(b"ISO-10303-21" in head,f"STEP 文件头异常 {leaf}")
+            from solids import read_step,measure,audit_stl
+            original=next((q for q in plan.get("parts",[]) if q["id"]==p.stem),None)
+            expected_volume=original["volume"] if original else plan.get("assembly_volume") or None
+            step_data=measure(read_step(p)[0],expected_volume)
+            step_data["mesh"]=audit_stl(p.with_suffix(".stl"),step_data["volume_mm3"])
+            if original:
+                need(step_data["mesh"]["nonmanifold_edges"]==0,"零件 STL 不是闭合流形")
+            results.setdefault("exchange",{})[leaf]=step_data
+        elif ext==".igs":
+            from solids import read_iges,measure
+            original=next((q for q in plan.get("parts",[]) if q["id"]==p.stem),None)
+            expected_volume=original["volume"] if original else plan.get("assembly_volume") or None
+            results.setdefault("exchange",{})[leaf]=measure(read_iges(p),expected_volume)
         elif ext==".stl":
             need(len(head)>=84 and int.from_bytes(head[80:84],"little")>0 and
                  84+50*int.from_bytes(head[80:84],"little")==p.stat().st_size,f"STL 长度与三角数不符 {leaf}")
@@ -134,7 +164,24 @@ def verify(results,dest,plan):
     if info:
         need(read_pages==results["pdf_pages"],"PDF 总页数与工程图不符")
     elif results["pdf_pages"]:
-        results["warnings"].append("缺少 pdfinfo，未回读 PDF 页数")
+        raise ValueError("缺少 pdfinfo，PDF 页数未回读")
+    if drawings and not plan.get("only_native"):
+        from sw import cad_script
+        helper=cad_script()
+        need(helper is not None,"DWG 需用独立 AutoCAD 实例验收，未找到 autocad-skill")
+        import subprocess as sp
+        for x in results["files"]:
+            p=dest/x
+            if p.suffix.lower() not in (".dwg",".dxf"):
+                continue
+            audit=dest/("readback-"+x)
+            proc=sp.run([sys.executable,"-B",str(helper),"inspect",str(p),"--strict-dimensions",
+                         "-o",str(audit)],capture_output=True)
+            need(proc.returncode==0 and (audit/"inspect.json").is_file(),"二维回读失败 "+x)
+            actual=load(audit/"inspect.json")
+            need(actual["entities"] and not actual["literal_dimensions"] and
+                 "verified_layout_dimensions" in actual,"无实体、尺寸覆盖或缺少各布局严格回读 "+x)
+            results.setdefault("drawing_checks",{})[x]=actual
 
 
 def invoke(plan,dest,ref_dir=None,validate=False):
@@ -169,13 +216,27 @@ def invoke(plan,dest,ref_dir=None,validate=False):
         results=load(report)
         verify(results,dest,plan)
         need(r.returncode==0,"原生程序失败 "+log[-1200:])
+        expected_native={x.lower() for x in results["files"] if Path(x).suffix.lower() in NATIVE}
+        if expected_native:
+            follow=subprocess.run([str(exe),"reopen",str(request),str(dest.resolve())],cwd=temp,capture_output=True)
+            (dest/"reopen.log").write_bytes(follow.stdout+follow.stderr)
+            recheck=load(dest/"reopen.json")
+            names={s[9:].lower() for s in recheck["log"] if s.startswith("REOPENED ")}
+            need(follow.returncode==0 and recheck["success"] and names==expected_native,"原生文件重开未通过")
+            results["reopened"]=sorted(names)
+            results["warnings"]+=recheck["warnings"]
         if before:
             results["source_unchanged"]=True
+        write(dest/"verified-native.json",results)
         return results
 
 
 def configure(plan,args):
     req=dict(plan)
+    bom=getattr(args,"bom_template",None)
+    if bom:
+        need(bom.is_file() and bom.suffix.lower()==".sldbomtbt","BOM 需指定已批准的 .sldbomtbt 文件")
+        req["bom_template"]=str(bom.resolve())
     req["templates"]={}
     for kind,ext in (("part",".prtdot"),("assembly",".asmdot"),("drawing",".drwdot")):
         p=getattr(args,kind+"_template",None)

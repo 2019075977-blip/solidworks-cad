@@ -28,7 +28,7 @@ def environment():
         exe=Path(os.environ["SW_CAD_PYTHON"]).resolve()
         need(exe.is_file(),"SW_CAD_PYTHON 不存在")
         return exe
-    for root in (Path.cwd(),ROOT.parent):
+    for root in (Path.cwd(),ROOT.parent,ROOT.parent.parent):
         folder=root/".solidworks-runtime"
         exe=folder/("Scripts/python.exe" if os.name=="nt" else "bin/python")
         if (folder/"pyvenv.cfg").is_file() and exe.is_file():
@@ -39,8 +39,9 @@ def environment():
 def cad_script():
     declared=os.getenv("AUTOCAD_PLOT_SCRIPT")
     files=[Path(declared)] if declared else [
-        ROOT.parent/"autocad-plot"/"scripts"/"cad.py",
-        Path(os.getenv("CODEX_HOME",str(Path.home()/".codex")))/"skills"/"autocad-plot"/"scripts"/"cad.py"]
+        ROOT.parent/"autocad-skill"/"scripts"/"cad.py",
+        Path.home()/".agents"/"skills"/"autocad-skill"/"scripts"/"cad.py",
+        Path(os.getenv("CODEX_HOME",str(Path.home()/".codex")))/"skills"/"autocad-skill"/"scripts"/"cad.py"]
     return next((p.resolve() for p in files if p.is_file()),None)
 
 
@@ -50,7 +51,8 @@ def prepare():
     subprocess.run([sys.executable,"-m","venv","--without-pip",str(folder)],check=True)
     exe=folder/("Scripts/python.exe" if os.name=="nt" else "bin/python")
     subprocess.run([sys.executable,"-m","pip","--python",str(exe),"install","--only-binary=:all:",
-                    "--disable-pip-version-check",OCP_PACKAGE],check=True)
+                    "--disable-pip-version-check",OCP_PACKAGE,"ezdxf==1.4.3","pypdf>=6.2,<7",
+                    "pywin32>=310;sys_platform=='win32'"],check=True)
     subprocess.run([str(exe),"-B","-c","import OCP; print(OCP.__version__)"],check=True)
     print(exe)
 
@@ -87,7 +89,7 @@ def doctor(args):
 
 def invoke_cad(out,batch):
     cad=cad_script()
-    need(cad,"找不到 autocad-plot 的 scripts/cad.py")
+    need(cad,"找不到 autocad-skill 的 scripts/cad.py")
     need(batch["jobs"],"没有可生成的二维任务")
     task=out/"drawing-jobs.json"
     write(task,batch)
@@ -143,6 +145,11 @@ def update(out,plan,result):
         for key,res in result["models"].items():
             dim=" × ".join(nice(n) for n in res["span_mm"])
             lines.append(f'| {key} | {res["solids"]} | {dim} | {res["volume_mm3"]:,.3f} | {res["triangles"]:,} | {res["mesh_error_percent"]:.4f}% |')
+        for key,res in result["models"].items():
+            if res.get("mass_kg") is not None:
+                lines+=["",f'{key} 按给定密度计算的理论质量 {res["mass_kg"]:.7f} kg。']
+            if "iges" in res:
+                lines+=["",f'{key} 的 IGES 已回读，实体数 {res["iges"]["solids"]}，体积 {res["iges"]["volume_mm3"]:.4f} mm³。']
         lines+=["","按毫米读取 STEP，并比较实体数量、体积与包围盒。单件 STL 检查有向边配对，网格默认按毫米解释。"]
     cl=result.get("collision")
     if cl:
@@ -158,6 +165,10 @@ def update(out,plan,result):
             measurements="、".join(nice(m) for m in res["dimensions"]) or "仅示外形，未标尺寸"
             lines.append(f'| {key} | {res["paper"]} | {res["scale"]} | {measurements} |')
         lines+=["","纸张尺寸、文字替代提示、图层与标注检查详见 [二维校核记录](二维工程图/校核记录.md)。"]
+    if "bom" in result:
+        b=result["bom"]
+        lines+=["","## 物料清单","",f'已核对 {b["types"]} 种、{b["quantity"]} 件。详见 [BOM 核对记录](BOM/核对记录.md)。',
+                f'尚有 {len(b["release_blockers"])} 条待核或放行条件。']
     if result.get("warnings"):
         lines+=["","## 需复核",""]+["- "+s for s in result["warnings"]]
     if result.get("errors"):
@@ -172,6 +183,7 @@ def build(args,raw,plan):
     want_native=args.mode in ("both","native") or (args.mode=="auto" and env["ready"])
     if args.only_native:
         need(args.mode=="native","--only-native 需搭配 --mode native")
+    need(not args.excel or neutral,"--excel 需要交换模型的已核对 BOM，原生 BOM 请另走 native 数据表接口")
     need(not (args.drawings=="required" and not neutral),"AutoCAD 配套图需要同时生成交换模型")
     out=fresh(args.out or Path(plan["project"]+"-输出"))
     print(out,flush=True)
@@ -209,6 +221,17 @@ def build(args,raw,plan):
                         result["errors"].append("二维出图失败，"+str(exc))
                 elif not want_native:
                     result["warnings"].append("未找到 AutoCAD 配套技能，本次仅输出三维文件")
+    if result.get("models"):
+        try:
+            from bom import build_bom
+            result["bom"]=build_bom(out,plan,result)
+            if args.excel:
+                from bom_excel import export
+                export(out/"BOM/BOM.json",out/"BOM/BOM.xlsx")
+                result["excel"]="BOM/BOM.xlsx"
+        except ERRORS as exc:
+            result["errors"].append("BOM 校核失败，"+str(exc))
+            ok=False
     if want_native:
         if not ok:
             result["native_status"]="三维校核失败，未执行原生任务"
@@ -238,16 +261,29 @@ def batch(args):
                  and not p.name.startswith("~$")) if src.is_dir() else [src]
     need(files and all(f.is_file() and f.suffix.lower() in native.NATIVE for f in files),
          "请选择 SLDPRT、SLDASM、SLDDRW 或含这些文件的目录")
+    if args.flat:
+        need(src.is_file() and src.suffix.lower()==".sldprt" and not args.make_drawing and not args.iges,
+             "--flat 仅接受单个钣金零件，单独运行")
     out=fresh(args.out or Path("SOLIDWORKS-批量输出"))
     print(out,flush=True)
     reports=[]
     for f in files:
         record={"source":str(f)}
         try:
-            req=dict(schema=1,units="mm",source=str(f),projection=args.projection,make_drawing=args.make_drawing,
+            before=native.checksum(f)
+            copies=out/"work"/(f.stem+"-"+f.suffix[1:].upper())
+            copies.mkdir(parents=True,exist_ok=False)
+            copy=copies/f.name
+            shutil.copyfile(f,copy)
+            need(native.checksum(copy)==before,"工作副本与输入不一致")
+            record["input_sha256"]=before
+            record["reference_policy"]="仅处理副本，包含外链时需核对引用，失链不得放行"
+            req=dict(schema=1,units="mm",source=str(copy),projection=args.projection,make_drawing=args.make_drawing,iges=args.iges,flat=args.flat,
                      configuration=args.configuration if f.suffix.lower()!=".slddrw" else "")
             api=native.configure(req,args)
             record["result"]=native.invoke(api,out/(f.stem+"-"+f.suffix[1:].upper()),args.interop)
+            need(native.checksum(f)==before,"原文件发生改变")
+            record["original_verified"]=True
         except ERRORS as exc:
             record["error"]=str(exc)
         reports.append(record)
@@ -325,15 +361,19 @@ def cli():
             p.add_argument("--title",default="外形参考图")
             p.add_argument("--drawings",choices=("auto","required","off"),default="auto")
         if cmd in ("build","export"):
+            p.add_argument("--bom-template",type=Path,help="原生装配工程图的顶层 BOM 样板 .sldbomtbt")
             p.add_argument("--simple-sketch",action="store_true",help="跳过原生草图自动约束和尺寸导入")
             for d in ("part","assembly","drawing"):
                 p.add_argument("--"+d+"-template",type=Path)
         if cmd=="build":
+            p.add_argument("--excel",action="store_true",help="在交换模型 BOM 回读成功后自动写入 Excel")
             p.add_argument("--mode",choices=("auto","native","neutral","both"),default="auto")
             p.add_argument("--drawings",choices=("auto","required","off"),default="auto",
                            help="是否运行 AutoCAD 配套图纸流程")
             p.add_argument("--only-native",action="store_true",help="与 --mode native 同用，仅存原生格式")
         if cmd=="export":
+            p.add_argument("--iges",action="store_true",help="另外导出 IGES")
+            p.add_argument("--flat",action="store_true",help="单体钣金零件，独立输出切割与折弯参考 DXF")
             p.add_argument("--projection",choices=("first","third"),default="first")
             p.add_argument("--make-drawing",action="store_true",help="为已有零件或装配另建三视图草稿")
             p.add_argument("--configuration",default="")
@@ -344,9 +384,9 @@ def cli():
     if args.command=="setup":
         prepare()
         return 0
-    if args.command in ("build","inspect","from-step") and not importlib.util.find_spec("OCP"):
+    if args.command in ("build","inspect","from-step","export") and not importlib.util.find_spec("OCP"):
         exe=environment()
-        if exe and not os.environ.get("_SW_CAD_RELAUNCHED") and not (args.command=="build" and args.mode=="native"):
+        if exe and not os.environ.get("_SW_CAD_RELAUNCHED"):
             return subprocess.run([str(exe),"-B",str(Path(__file__).resolve()),*sys.argv[1:]],
                                   env={**os.environ,"_SW_CAD_RELAUNCHED":"1","PYTHONUTF8":"1"}).returncode
     if args.command=="export":
@@ -354,10 +394,11 @@ def cli():
     if args.command=="from-step":
         return from_step(args)
     if args.command=="inspect":
-        from solids import read_step,measure
-        need(args.input.is_file() and args.input.suffix.lower() in (".step",".stp"),"请选择 STEP 文件")
-        solid,children=read_step(args.input.resolve())
-        print(json.dumps(dict(**measure(solid),step_components=children),indent=2))
+        from solids import read_step,read_iges,measure,body_props,real_cylinders
+        suffix=args.input.suffix.lower()
+        need(args.input.is_file() and suffix in (".step",".stp",".igs",".iges"),"请选择 STEP 或 IGES 文件")
+        solid,children=read_step(args.input.resolve()) if suffix in (".step",".stp") else (read_iges(args.input.resolve()),None)
+        print(json.dumps(dict(**measure(solid),**body_props(solid),cylinders_xy_d=real_cylinders(solid),step_components=children),indent=2))
         return 0
     raw=load(args.input)
     plan=normalize(raw)

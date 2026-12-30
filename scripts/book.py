@@ -46,7 +46,7 @@ def create_book(folders,out):
         need(all(abs(a-b)<.1 for a,b in zip(size,mm)),f"{title} 纸张尺寸与校核报告不符")
         writer.add_page(sheet)
         writer.add_outline_item(title,pos)
-    writer.add_metadata({"/Title":out.stem,"/Subject":"机械工程图","/Creator":"solidworks-cad"})
+    writer.add_metadata({"/Title":out.stem,"/Subject":"机械工程图","/Creator":"solidworks-skill"})
     writer.page_mode="/UseOutlines"
     from io import BytesIO
     stream=BytesIO()

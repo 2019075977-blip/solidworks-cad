@@ -1,0 +1,15 @@
+{
+  "project": "P-100",
+  "title": "气缸推料机架",
+  "revision": "A",
+  "kind": "pusher",
+  "frame": {"length":600,"width":400,"height":420,"tube":30,"wall":2},
+  "deck_mm": 12,
+  "stroke_mm":160,
+  "cover":{"id":"P-009","material":"Q235B","thickness":2,"inside_radius":2,"k":0.4,
+    "outside_width":200,"leg":130,"length":300,"min_bend_ratio":1,
+    "heat":"不另热处理（示例）","finish":"去毛刺后喷粉（示例）"},
+  "sizing": "sizing.json",
+  "check_positions":[0,0.25,0.5,0.75,1],
+  "shop":{"density_kg_m3":7850,"material":"Q235B","heat":"不另热处理","finish":"喷粉，配合面遮蔽","weld_leg_mm":2}
+}

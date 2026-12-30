@@ -201,16 +201,56 @@ def plate(p,s):
     return s.output()
 
 
+class Conic(list):
+    """Analytic arc/ellipse. Stored points are only for extents and anchors."""
+    def __init__(self,c,start,end,circle):
+        self.circle=circle
+        self.center=c.Location().Coord()[:2]
+        major=c.Radius() if circle else c.MajorRadius()
+        self.ratio=1.0 if circle else c.MinorRadius()/major
+        self.major=tuple(major*x for x in c.XAxis().Direction().Coord()[:2])
+        if c.Axis().Direction().Z()<0:
+            start,end=-end,-start
+        self.span=min(math.tau,end-start)
+        self.start=start%math.tau
+        self.end=self.start+self.span
+        need(self.span>1e-9,"退化投影曲线")
+        u,v=self.major
+        candidates=[self.start,self.end]
+        for angle in (math.atan2(-v*self.ratio,u),math.atan2(u*self.ratio,v)):
+            for a in [angle,angle+math.pi]:
+                if (a-self.start)%math.tau<=self.span+EPS:
+                    candidates.append(a)
+        x,y=self.center
+        super().__init__([(x+u*math.cos(t)-v*self.ratio*math.sin(t),
+                           y+v*math.cos(t)+u*self.ratio*math.sin(t)) for t in candidates])
+
+    def emit(self,s,origin,offset,mag,layer):
+        center=s.p([origin[i]+(self.center[i]-offset[i])*mag for i in (0,1)])
+        axis=s.p([m*mag for m in self.major])
+        if self.circle or abs(1-self.ratio)<1e-10:
+            r=math.hypot(*axis)
+            if abs(self.span-math.tau)<1e-8:
+                s.e.append(["circle",layer,center,r])
+            else:
+                a=math.atan2(axis[1],axis[0])+self.start
+                s.e.append(["arc",layer,center,r,math.degrees(a),math.degrees(a+self.span)])
+        else:
+            t0,t1=self.start,self.end
+            if abs(self.span-math.tau)<1e-8:
+                t0,t1=0,math.tau
+            s.e.append(["ellipse",layer,center,axis,self.ratio,t0,t1])
+
+
 def projected(shape,direction,right,hidden=False,rounds=None):
     from OCP.HLRBRep import HLRBRep_Algo,HLRBRep_HLRToShape
     from OCP.HLRAlgo import HLRAlgo_Projector
     from OCP.gp import gp_Ax2,gp_Pnt,gp_Dir
-    from OCP.GCPnts import GCPnts_QuasiUniformDeflection
     from OCP.TopAbs import TopAbs_EDGE
     from OCP.TopExp import TopExp_Explorer
     from OCP.TopoDS import TopoDS
     from OCP.BRepAdaptor import BRepAdaptor_Curve
-    from OCP.GeomAbs import GeomAbs_Circle
+    from OCP.GeomAbs import GeomAbs_Circle,GeomAbs_Line,GeomAbs_Ellipse,GeomAbs_BSplineCurve
     ctx=HLRBRep_Algo()
     ctx.Add(shape)
     ctx.Projector(HLRAlgo_Projector(gp_Ax2(gp_Pnt(),gp_Dir(*direction),gp_Dir(*right))))
@@ -233,16 +273,29 @@ def projected(shape,direction,right,hidden=False,rounds=None):
                 rounds.append((c.Location().X(),c.Location().Y(),c.Radius()))
                 iterator.Next()
                 continue
-            approx=GCPnts_QuasiUniformDeflection(curve,.025)
-            need(approx.IsDone(),"投影曲线离散失败")
-            points=[]
-            for i in range(1,approx.NbPoints()+1):
-                v=approx.Value(i)
-                pt=(v.X(),v.Y())
-                if not points or math.dist(points[-1],pt)>EPS:
-                    points.append(pt)
-            if len(points)>1:
-                lines.append(points)
+            u,v=curve.FirstParameter(),curve.LastParameter()
+            kind=curve.GetType()
+            if kind in (GeomAbs_Circle,GeomAbs_Ellipse):
+                geometry=curve.Circle() if kind==GeomAbs_Circle else curve.Ellipse()
+                lines.append(Conic(geometry,u,v,kind==GeomAbs_Circle))
+            else:
+                start=curve.Value(u).Coord()[:2]
+                end=curve.Value(v).Coord()[:2]
+                if kind==GeomAbs_BSplineCurve:
+                    # Some circles viewed edge-on have a collinear B-spline representation.
+                    spline=curve.BSpline()
+                    dx,dy=end[0]-start[0],end[1]-start[1]
+                    size=math.hypot(dx,dy)
+                    need(size>EPS,"闭合样条需精确曲线转换，停止出图")
+                    for j in range(1,spline.NbPoles()+1):
+                        p=spline.Pole(j)
+                        a,b=p.X()-start[0],p.Y()-start[1]
+                        need(abs(a*dy-b*dx)<=EPS*size and -EPS<=a*dx+b*dy<=size*size+EPS,
+                             "非直线样条，改用精确 SPLINE 或原生工程图，禁止折线拟合")
+                else:
+                    need(kind==GeomAbs_Line,f"未适配解析投影曲线 {kind}")
+                if math.dist(start,end)>EPS:
+                    lines.append([start,end])
             iterator.Next()
     return lines
 
@@ -257,14 +310,16 @@ def place_lines(s,lines,cx,cy,magnification,layer="thin",space=None,offset=None)
     if offset is None:
         offset=((max(x)+min(x))/2,(max(y)+min(y))/2)
     for group in lines:
+        if isinstance(group,Conic):
+            group.emit(s,(cx,cy),offset,magnification,layer)
+            continue
         pp=[]
         for a,b in group:
             v=s.p([cx+(a-offset[0])*magnification,cy+(b-offset[1])*magnification])
             if not pp or math.dist(pp[-1],v)>EPS:
                 pp.append(v)
-        for start in range(0,len(pp)-1,12):
-            chunk=pp[start:start+13]
-            s.e.append(["line",layer,*chunk] if len(chunk)==2 else ["poly",layer,chunk])
+        need(len(pp)==2,"投影仅接受解析直线或二次曲线")
+        s.e.append(["line",layer,*pp])
 
 
 def ortho(s,shape,direction,right,at,offset,show_hidden):
@@ -523,11 +578,18 @@ def drawing_jobs(plan,models):
     for p in plan["parts"]:
         try:
             need(plan["projection"]=="first","AutoCAD 同步图仅支持第一角法，第三角法请使用 SOLIDWORKS 原生图")
-            s=Sheet(plan,p["id"],p["name"],p["scale"],p["material"],p["notes"])
+            processing=list(p["notes"])
+            fields=p["source"].get("bom",{})
+            treatment="，".join(label+" "+fields[f] for f,label in (("heat","热处理"),("finish","表面处理")) if fields.get(f))
+            if treatment:
+                processing.append(treatment)
+            s=Sheet(plan,p["id"],p["name"],p["scale"],p["material"],processing)
+            s.job["revision"]=fields.get("revision",plan["revision"])
             try:
                 job={"flange":flange,"turned":turned,"plate":plate}[p["type"]](p,s)
             except ValueError:
-                s=Sheet(plan,p["id"],p["name"],p["scale"],p["material"],p["notes"])
+                s=Sheet(plan,p["id"],p["name"],p["scale"],p["material"],processing)
+                s.job["revision"]=fields.get("revision",plan["revision"])
                 job=fallback(s,p["id"])
             jobs.append(job)
         except (ValueError,KeyError,TypeError,IndexError,RuntimeError) as exc:

@@ -1,0 +1,6 @@
+{
+  "purpose":"生成外径60、内径20、厚度8的圆环交换实体，测试人工批准接口。",
+  "impact":"在独立输出目录新建 ring.step，读取后校核体积、包围盒和孔轴。没有输入文件。",
+  "engine":"python","code":"neutral_ring.py","inputs":[],
+  "expect":{"ring.step":{"solids":1,"volume_mm3":20106.192982974677,"span_mm":[60,60,8],"axes":[[0,0,20]]}}
+}

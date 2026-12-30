@@ -1,0 +1,520 @@
+{
+  "version": "2.0.0",
+  "scope": "Paired local suite",
+  "results": [
+    {
+      "id": "C01",
+      "evidence": {
+        "dimensions": [
+          14.0,
+          20.0,
+          60.0,
+          120.0,
+          160.0
+        ],
+        "counts": {
+          "CIRCLE": 9,
+          "LINE": 25,
+          "DIMENSION": 5,
+          "SOLID": 2,
+          "TEXT": 20,
+          "LWPOLYLINE": 5,
+          "HATCH": 4
+        },
+        "dwg_reopened": true,
+        "page": [
+          420.158,
+          297.039
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C02",
+      "evidence": {
+        "dimensions": [
+          12.0,
+          20.0,
+          20.0,
+          20.0,
+          20.0,
+          100.0,
+          180.0
+        ],
+        "holes": [
+          [
+            145,
+            135,
+            6
+          ],
+          [
+            145,
+            195,
+            6
+          ],
+          [
+            285,
+            135,
+            6
+          ],
+          [
+            285,
+            195,
+            6
+          ]
+        ],
+        "dwg_reopened": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C03",
+      "evidence": {
+        "rows": 13,
+        "counts": {
+          "LINE": 4,
+          "CIRCLE": 4,
+          "ARC": 2,
+          "INSERT": 1,
+          "DIMENSION": 2
+        },
+        "dimensions": [
+          80.0,
+          120.0
+        ],
+        "viewports": 1,
+        "bom_quantity": 7
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C04",
+      "evidence": {
+        "pages": [
+          [
+            420.158,
+            297.039
+          ],
+          [
+            420.158,
+            297.039
+          ]
+        ],
+        "ink": [
+          7744,
+          8717
+        ],
+        "original_intact": true,
+        "version": "AC1027",
+        "dwg_reopened": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C05",
+      "evidence": {
+        "rejected": 7
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C06",
+      "evidence": {
+        "units": 4,
+        "counts": {
+          "LINE": 83,
+          "CIRCLE": 3,
+          "ARC": 2,
+          "SOLID": 2,
+          "TEXT": 27,
+          "DIMENSION": 8,
+          "HATCH": 4,
+          "TOLERANCE": 1,
+          "INSERT": 2
+        },
+        "dimensions": [
+          12.0,
+          24.0,
+          25.0,
+          32.0,
+          45.0,
+          90.0,
+          110.0,
+          160.0
+        ],
+        "layers": {
+          "0": -3,
+          "Defpoints": -3,
+          "OUT": 50,
+          "FINE": 25,
+          "AXIS": 25,
+          "HIDDEN": 25,
+          "SEC": 18,
+          "DIM": 25,
+          "BORDER": 70,
+          "NOTE": 25,
+          "GDT": 25,
+          "THREAD": 25,
+          "DATUM": 25,
+          "SURFACE": 25
+        },
+        "dimension_witnesses_checked": true,
+        "extents_checked": true,
+        "alignment_checked": true,
+        "first_angle": {
+          "front_center": [
+            157,
+            301
+          ],
+          "top_center": [
+            157,
+            145
+          ],
+          "left_center": [
+            332,
+            301
+          ],
+          "section_center": [
+            444,
+            145
+          ]
+        },
+        "datum": "A",
+        "axis_perpendicularity_mm": 0.05,
+        "thread": "2-M12×1.75-6H",
+        "Ra_um": 3.2,
+        "hatch_area_mm2": 2496.0,
+        "dwg_reopened": true,
+        "pdf_mm": [
+          594.078,
+          420.158
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C07",
+      "evidence": {
+        "copies_match": true,
+        "tamper_rejected": true,
+        "replay_rejected": true,
+        "payload_executed": false
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S01",
+      "evidence": {
+        "solids": 1,
+        "volume_mm3": 210571.327895,
+        "box_mm": [
+          -90.0,
+          -50.0,
+          0.0,
+          90.0,
+          50.0,
+          12.0
+        ],
+        "span_mm": [
+          180.0,
+          100.0,
+          12.0
+        ],
+        "step_components": 0,
+        "cylinders_xy_d": [
+          [
+            -70.0,
+            -30.0,
+            12.0
+          ],
+          [
+            70.0,
+            -30.0,
+            12.0
+          ],
+          [
+            -70.0,
+            30.0,
+            12.0
+          ],
+          [
+            70.0,
+            30.0,
+            12.0
+          ]
+        ],
+        "checked_hole_axes": 4,
+        "area_mm2": 43624.778684,
+        "centroid_mm": [
+          -0.0,
+          0.0,
+          6.0
+        ],
+        "density_kg_m3": 7850.0,
+        "mass_kg": 1.652984924,
+        "triangles": 2716,
+        "nonmanifold_edges": 0,
+        "mesh_volume_mm3": 210572.5933,
+        "mesh_error_percent": 0.000601
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S02",
+      "evidence": {
+        "assembly": {
+          "solids": 2,
+          "volume_mm3": 196021.495744,
+          "box_mm": [
+            -60.0,
+            -60.0,
+            0.0,
+            60.0,
+            60.0,
+            23.0
+          ],
+          "span_mm": [
+            120.0,
+            120.0,
+            23.0
+          ],
+          "step_components": 2,
+          "cylinders_xy_d": [
+            [
+              0.0,
+              0.0,
+              120.0
+            ],
+            [
+              -33.234019,
+              -33.234019,
+              9.0
+            ],
+            [
+              0.0,
+              -47.0,
+              9.0
+            ],
+            [
+              -47.0,
+              0.0,
+              9.0
+            ],
+            [
+              0.0,
+              0.0,
+              52.0
+            ],
+            [
+              33.234019,
+              -33.234019,
+              9.0
+            ],
+            [
+              47.0,
+              0.0,
+              9.0
+            ],
+            [
+              -33.234019,
+              33.234019,
+              9.0
+            ],
+            [
+              0.0,
+              47.0,
+              9.0
+            ],
+            [
+              33.234019,
+              33.234019,
+              9.0
+            ],
+            [
+              0.0,
+              0.0,
+              68.0
+            ],
+            [
+              0.0,
+              0.0,
+              30.0
+            ],
+            [
+              0.0,
+              0.0,
+              51.8
+            ]
+          ],
+          "checked_hole_axes": 10,
+          "area_mm2": 43166.739697,
+          "centroid_mm": [
+            0.0,
+            -0.0,
+            9.8579534
+          ],
+          "density_kg_m3": 7850.0,
+          "mass_kg": 1.538768742,
+          "triangles": 8788,
+          "nonmanifold_edges": 0,
+          "mesh_volume_mm3": 195978.5043,
+          "mesh_error_percent": 0.021932
+        },
+        "collision": {
+          "total_pairs": 1,
+          "boolean_pairs": 1,
+          "interferences": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S03",
+      "evidence": {
+        "total_pairs": 1,
+        "boolean_pairs": 1,
+        "interferences": 1,
+        "details": [
+          "S-121-01 与 S-122-01 交叠 590.36809146 mm³"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S04",
+      "evidence": {
+        "solids": 1,
+        "volume_mm3": 5982.849049,
+        "box_mm": [
+          -6.9,
+          -6.9,
+          0.0,
+          6.9,
+          6.9,
+          40.0
+        ],
+        "span_mm": [
+          13.8,
+          13.8,
+          40.0
+        ],
+        "step_components": 0,
+        "cylinders_xy_d": [
+          [
+            0.0,
+            0.0,
+            13.8
+          ]
+        ],
+        "checked_hole_axes": 0,
+        "area_mm2": 2033.301597,
+        "centroid_mm": [
+          0.0,
+          -0.0,
+          20.0
+        ],
+        "density_kg_m3": 7850.0,
+        "mass_kg": 0.046965365,
+        "iges": {
+          "solids": 1,
+          "volume_mm3": 5982.849049,
+          "box_mm": [
+            -6.9,
+            -6.9,
+            0.0,
+            6.9,
+            6.9,
+            40.0
+          ],
+          "span_mm": [
+            13.8,
+            13.8,
+            40.0
+          ]
+        },
+        "triangles": 668,
+        "nonmanifold_edges": 0,
+        "mesh_volume_mm3": 5981.4545,
+        "mesh_error_percent": 0.02331
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S05",
+      "evidence": {
+        "entities": {
+          "circle": 8,
+          "line": 86,
+          "dim": 2,
+          "ellipse": 27,
+          "text": 1
+        },
+        "source_unchanged": true,
+        "autocad": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "S06",
+      "evidence": [
+        {
+          "variant": "A",
+          "volume": 659322.154634,
+          "length": 44,
+          "mass": 5.175678914,
+          "quantity": [
+            1,
+            1,
+            1,
+            1,
+            6
+          ],
+          "bom_checks": [
+            "STEP 顶层实例名、图号、数量、位置及绕 Z 角度",
+            "逐件 STEP 实体体积和输入尺寸",
+            "总装体积和给定密度下的理论质量",
+            "总装图明细表的序号、图号、名称、数量与已布置引出序号"
+          ],
+          "step_children": 10,
+          "drawings": 6,
+          "collision": {
+            "total_pairs": 45,
+            "boolean_pairs": 19,
+            "interferences": 0
+          }
+        },
+        {
+          "variant": "B",
+          "volume": 672659.28359,
+          "length": 46,
+          "mass": 5.280375376,
+          "quantity": [
+            1,
+            1,
+            1,
+            1,
+            6
+          ],
+          "bom_checks": [
+            "STEP 顶层实例名、图号、数量、位置及绕 Z 角度",
+            "逐件 STEP 实体体积和输入尺寸",
+            "总装体积和给定密度下的理论质量",
+            "总装图明细表的序号、图号、名称、数量与已布置引出序号"
+          ],
+          "step_children": 10,
+          "drawings": 6,
+          "collision": {
+            "total_pairs": 45,
+            "boolean_pairs": 19,
+            "interferences": 0
+          }
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "S07",
+      "status": "SKIP"
+    }
+  ]
+}

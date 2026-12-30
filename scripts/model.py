@@ -75,9 +75,12 @@ def part(raw,index):
     extras={"flange":{"outer_d","length","pcd","hole_d","count","start_deg"},
             "turned":{"sections"},"plate":{"size"}}
     need(shape in extras,"type 须为 flange、turned 或 plate")
-    fields(raw, {"id","name","type","material","color","bore","holes","scale","min_wall","notes"}|extras[shape],
+    fields(raw, {"id","name","type","material","color","bore","holes","scale","min_wall","notes","density_kg_m3","bom"}|extras[shape],
            ["id","name","type"])
     ident=code(raw["id"])
+    fields(raw.get("bom",{}),{"revision","source","material_standard","heat","finish","note"})
+    for key,value in raw.get("bom",{}).items():
+        string(value)
     name=string(raw["name"])
     color=raw.get("color",PALETTE[index%len(PALETTE)])
     need(isinstance(color,str) and re.fullmatch("#[0-9a-fA-F]{6}",color),f"颜色需为 #RRGGBB {ident}")
@@ -132,6 +135,7 @@ def part(raw,index):
     need(isinstance(notes,list),"notes 应为文字数组")
     return dict(id=ident,name=name,type=shape,color=color,width=width,height=height,length=length,
                 profiles=profiles,bore=bore,holes=holes,cuts=cuts,volume=net,scale=scale,
+                density_kg_m3=number(raw["density_kg_m3"],True) if "density_kg_m3" in raw else None,
                 min_web=min(margin) if margin else None,material=string(raw.get("material",""),True),
                 notes=[string(n) for n in notes],source=raw)
 
@@ -224,7 +228,7 @@ def fitting(items,parts,rule):
 
 
 def normalize(data):
-    fields(data,{"project","title","units","revision","projection","demo","parts","assembly","standards"},
+    fields(data,{"project","title","units","revision","projection","demo","parts","assembly","standards","iges"},
            ["project","title","units","parts"])
     need(data["units"]=="mm","输入必须统一换算为 mm")
     need(data.get("projection","first") in ("first","third"),"projection 应为 first 或 third")
@@ -250,7 +254,8 @@ def normalize(data):
         ratio(assembly.get("scale","1:1"))
     standards=data.get("standards",[])
     need(isinstance(standards,list),"standards 应为数组")
-    return dict(schema=1,project=project,title=string(data["title"]),units="mm",
+    need(type(data.get("iges",False)) is bool,"iges 应为布尔值")
+    return dict(schema=1,project=project,title=string(data["title"]),units="mm",iges=data.get("iges",False),
                 revision=string(data.get("revision",""),True),projection=data.get("projection","first"),
                 demo=data.get("demo",False),standards=[string(s) for s in standards],
                 parts=list(parts.values()),items=items,checks=checks,assembly=assembly,
@@ -277,7 +282,8 @@ def bom(plan,out):
         return "'"+s if isinstance(s,str) and s[:1] in ("=","+","-","@") else s
     with (out/"零件明细.csv").open("w",encoding="utf-8-sig",newline="") as fp:
         w=csv.writer(fp)
-        w.writerow(["序号","图号","名称","装配数量" if qty else "列出数量","外形 mm","材料","单件体积 mm³","比例","版次"])
+        w.writerow(["序号","图号","名称","装配数量" if qty else "列出数量","外形 mm","材料","单件体积 mm³","比例","版次","给定密度 kg/m³","理论单件质量 kg"])
         for i,p in enumerate(plan["parts"],1):
             w.writerow([i,p["id"],safe(p["name"]),qty[p["id"]] if qty else 1,size_text(p),safe(p["material"]),
-                        round(p["volume"],3),p["scale"],safe(plan["revision"])])
+                        round(p["volume"],3),p["scale"],safe(plan["revision"]),p["density_kg_m3"] or "",
+                        round(p["density_kg_m3"]*p["volume"]/1e9,9) if p["density_kg_m3"] else ""])

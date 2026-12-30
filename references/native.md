@@ -5,7 +5,7 @@
 先运行 `python $sw doctor`。检测与执行分离，只有原生任务会尝试连接 SOLIDWORKS。命令默认从当前工作目录及技能相邻目录找 `.solidworks-runtime`。只在可信项目中使用已创建的解释器。
 
 - 参数检查只需标准 Python 3.10+。示例交换模型使用 Windows x64 Python 3.12 与 [cadquery-ocp-novtk 7.9.3.1.1](https://pypi.org/project/cadquery-ocp-novtk/7.9.3.1.1/)。`python $sw setup` 使用 venv 和 pip 的 `--python` 选项，下载二进制包，不修改全局依赖。已有可用环境可以直接调用其 Python 或指定环境变量 `SW_CAD_PYTHON`。可选 Node.js 22.2+ 用于生成静态 PNG。离线 HTML 预览本身只需支持 Canvas 的现代浏览器。
-- 交换模型与配套图相互独立。若没有自动检测到 `autocad-plot`，可用环境变量 `AUTOCAD_PLOT_SCRIPT` 指向已安装的可信 `scripts/cad.py`。同时需要许可可用的 AutoCAD Core Console、DWT、DWG To PDF.pc3、monochrome.ctb、仿宋和 Poppler。没有此环境时可用 `--drawings off` 只出交换模型。若原生 CAD 可用，仍可以从 SOLIDWORKS 生成工程图。
+- 交换模型与配套图相互独立。若没有自动检测到 `autocad-skill`，可用环境变量 `AUTOCAD_PLOT_SCRIPT` 指向已安装的可信 `scripts/cad.py`。同时需要许可可用的 AutoCAD Core Console、DWT、DWG To PDF.pc3、monochrome.ctb、仿宋和 Poppler。没有此环境时可用 `--drawings off` 只出交换模型。若原生 CAD 可用，仍可以从 SOLIDWORKS 生成工程图。
 - 原生流程需要已安装并可用的 Windows 桌面版 SOLIDWORKS、COM 注册 `SldWorks.Application`、.NET Framework 4.x 的 64 位 csc.exe 以及匹配版本的两个接口库 `SolidWorks.Interop.sldworks.dll`、`SolidWorks.Interop.swconst.dll`。从 SOLIDWORKS 安装目录的 `api\redist` 查找，或用 `--interop` / `SOLIDWORKS_API` 指向该目录。不要从图纸附件加载未知 DLL。技能不携带达索软件、许可证、DLL 或商业样板。
 - 需要空白公制零件和装配体样板。零件样板的第一个基准面应为前视 XY 面且正向为 +Z。工程图使用单页样板，无预设视图，按项目要求准备图框和标题栏属性链接。默认用本机模板，也支持 `--part-template`、`--assembly-template`、`--drawing-template` 指定 PRTDOT、ASMDOT、DRWDOT。新建文件会写入图号、名称、DrawingNo、Description、Revision、MaterialNote 等自定义属性。若标题栏仍为空，先核对模板链接及其取值对象。
 

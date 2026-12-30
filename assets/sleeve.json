@@ -1,0 +1,12 @@
+{
+  "units":"mm","demo":true,"project":"S-120","title":"法兰与导套","projection":"first",
+  "parts":[
+    {"id":"S-121","name":"八孔法兰","type":"flange","outer_d":120,"length":18,
+     "bore":52,"count":8,"pcd":94,"hole_d":9,"scale":"1:1","density_kg_m3":7850},
+    {"id":"S-122","name":"带肩导套","type":"turned","sections":[[51.8,18],[68,5]],"bore":30,
+     "scale":"2:1","density_kg_m3":7850}
+  ],
+  "assembly":{"items":[{"part":"S-121","xyz":[0,0,0],"explode":[0,0,-16]},
+       {"part":"S-122","xyz":[0,0,0],"explode":[0,0,46]}],
+    "checks":[{"kind":"bore_clearance","part":"S-122","in":"S-121","min":0.2,"max":0.2}]}
+}

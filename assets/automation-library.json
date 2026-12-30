@@ -1,0 +1,13 @@
+{
+  "common":{"frame":{"length":600,"width":400,"height":420,"tube":30,"wall":2},
+    "revision":"A","deck_mm":12,"sizing":"sizing.json",
+    "check_positions":[0,0.25,0.5,0.75,1],
+    "shop":{"density_kg_m3":7850,"material":"Q235B","heat":"不另热处理","finish":"喷粉，配合面遮蔽","weld_leg_mm":2}},
+  "templates":[
+    {"project":"W-100","kind":"frame","title":"焊接方管机架"},
+    {"project":"T-100","kind":"profile","title":"槽型铝框架","slot_mouth":6,"slot_width":10,"slot_depth":6},
+    {"project":"V-100","kind":"servo","title":"丝杆伺服模组","stroke_mm":200},
+    {"project":"J-100","kind":"fixture","title":"焊装定位夹具","stroke_mm":12},
+    {"project":"C-100","kind":"conveyor","title":"双辊输送段","roller_d_mm":80}
+  ]
+}

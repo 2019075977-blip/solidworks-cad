@@ -230,6 +230,67 @@ def mesh(shape,path,expected,is_assembly=False):
     return report
 
 
+def read_iges(path):
+    from OCP.IGESControl import IGESControl_Reader
+    r=IGESControl_Reader()
+    need(r.ReadFile(str(path))==IFSelect_RetDone and r.TransferRoots()>0,"IGES 回读失败")
+    return r.OneShape()
+
+
+def iges(shape,path,expected,n):
+    from OCP.IGESControl import IGESControl_Writer
+    w=IGESControl_Writer("MM",1)
+    need(w.AddShape(shape) and w.Write(str(path)),"写 IGES 失败")
+    reread=read_iges(path)
+    data=measure(reread,expected,n)
+    need(close_box(bounds(shape),bounds(reread)),"IGES 回读包围盒有差异")
+    return data
+
+
+def real_cylinders(shape):
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    from OCP.GeomAbs import GeomAbs_Cylinder
+    from OCP.TopAbs import TopAbs_FACE
+    from OCP.TopoDS import TopoDS
+    out=[]
+    it=TopExp_Explorer(shape,TopAbs_FACE)
+    while it.More():
+        sf=BRepAdaptor_Surface(TopoDS.Face_s(it.Current()))
+        it.Next()
+        if sf.GetType()!=GeomAbs_Cylinder:
+            continue
+        c=sf.Cylinder()
+        if abs(c.Axis().Direction().Z())>1-1e-8:
+            out.append([round(x,6) for x in (*c.Location().Coord()[:2],2*c.Radius())])
+    return out
+
+
+def verify_positions(shape,pieces,placements):
+    from model import coord
+    faces=real_cylinders(shape)
+    checked=0
+    left=list(faces)
+    for i in (placements or [dict(part=next(iter(pieces)),angle=0,xyz=[0,0,0])]):
+        part=pieces[i["part"]][0]
+        for hole in part["cuts"]:
+            want=(*coord(i,hole),hole[2])
+            index=next((idx for idx,f in enumerate(left) if close_box(f,want)),None)
+            need(index is not None,f"STEP 孔轴位置或直径不符 {want}")
+            left.pop(index)
+            checked+=1
+    return dict(cylinders_xy_d=faces,checked_hole_axes=checked)
+
+
+def body_props(shape,density=None):
+    prop=GProp_GProps()
+    BRepGProp.VolumeProperties_s(shape,prop)
+    center=list(prop.CentreOfMass().Coord())
+    area=GProp_GProps()
+    BRepGProp.SurfaceProperties_s(shape,area)
+    return dict(area_mm2=round(area.Mass(),6),centroid_mm=[round(v,7) for v in center],
+                density_kg_m3=density,mass_kg=round(prop.Mass()*density/1e9,10) if density else None)
+
+
 def build(plan,out):
     parts={p["id"]:p for p in plan["parts"]}
     shapes={key:build_part(p) for key,p in parts.items()}
@@ -239,6 +300,14 @@ def build(plan,out):
     def emit(key, title, pieces, placements, v):
         doc,shape=xde(title,pieces,placements)
         result=step(doc,shape,out/(key+".step"),v,len(placements) or 1,bool(placements))
+        reopened,_=read_step(out/(key+".step"))
+        result.update(verify_positions(reopened,pieces,placements))
+        densities={p["density_kg_m3"] for p,sh in pieces.values()}
+        result.update(body_props(reopened,next(iter(densities)) if len(densities)==1 else None))
+        if placements and None not in densities:
+            result["mass_kg"]=round(sum(results[i["part"]]["mass_kg"] for i in placements),9)
+        if plan.get("iges"):
+            result["iges"]=iges(shape,out/(key+".igs"),v,len(placements) or 1)
         result.update(mesh(shape,out/(key+".stl"),v,bool(placements)))
         results[key]=result
     for key,p in parts.items():

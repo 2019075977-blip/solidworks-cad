@@ -17,6 +17,7 @@ public class Segment {
 }
 public class Piece {
     public string id, name, material, color, scale, type;
+    public double? density_kg_m3;
     public double width, height, length, volume;
     public double[][] cuts;
     public Segment[] profiles;
@@ -36,8 +37,8 @@ public class Request {
     public Instance[] items;
     public AssemblySettings assembly;
     public Templates templates;
-    public string source, configuration;
-    public bool make_drawing, only_native, auto_dimension;
+    public string source, configuration, bom_template;
+    public bool make_drawing, only_native, auto_dimension, iges, flat;
 }
 
 public sealed class Native {
@@ -251,9 +252,29 @@ public sealed class Native {
         Log("SAVED "+leaf);
         return target;
     }
+    void FlatPattern(ModelDoc2 doc,string id) {
+        Activate(doc);
+        var part=(PartDoc)doc;
+        object[] bodies=part.GetBodies2((int)swBodyType_e.swSolidBody,false) as object[];
+        Check(bodies!=null && bodies.Length==1 && ((Body2)bodies[0]).IsSheetMetal(),
+            "Flat export requires a single sheet-metal body");
+        string path=doc.GetPathName();
+        foreach(int option in new int[]{1,5}) {
+            string leaf=id+(option==1?"-CUT.dxf":"-BEND-REFERENCE.dxf");
+            string full=Path.Combine(output,leaf);
+            Check(!File.Exists(full),"Flat pattern output exists");
+            doc.ClearSelection2(true);
+            bool ok=part.ExportToDWG2(full,path,(int)swExportToDWG_e.swExportToDWG_ExportSheetMetal,
+                true,null,false,false,option,null);
+            Check(ok && File.Exists(full) && new FileInfo(full).Length>64,"Flat pattern export failed");
+            written.Add(leaf);
+            Log("SHEET_METAL mask="+option+" "+leaf);
+        }
+    }
     void ModelFormats(ModelDoc2 d,string id) {
         if(job.only_native)return;
         Save(d,id+".step",false);
+        if(job.iges)Save(d,id+".igs",false);
         Pref(swUserPreferenceIntegerValue_e.swExportStlUnits,(int)swLengthUnit_e.swMM);
         Pref(swUserPreferenceToggle_e.swSTLBinaryFormat,true);
         Pref(swUserPreferenceToggle_e.swSTLComponentsIntoOneFile,true);
@@ -338,6 +359,8 @@ public sealed class Native {
         for(int i=0;i<6;i++)
             Check(Math.Abs(Extreme(body,i%3,i<3?-1:1)-box[i])<0.002,p.id+" bounding box or template plane mismatch");
         Log("SOLID "+p.id+" volume_mm3="+v);
+        if(p.density_kg_m3.HasValue)
+            Log("THEORETICAL_MASS_KG "+p.id+" "+(v*p.density_kg_m3.Value/1e9));
     }
     void MakePart(Piece p) {
         var d=New(Part);
@@ -367,6 +390,15 @@ public sealed class Native {
             expected.Remove(found);
         }
         Log("Verified fixed positions for "+list.Length+" components");
+        InterferenceDetectionMgr mgr=a.InterferenceDetectionManager;
+        Check(mgr!=null,"Interference manager unavailable");
+        try {
+            mgr.TreatCoincidenceAsInterference=false;
+            object hits=mgr.GetInterferences();
+            int count=mgr.GetInterferenceCount();
+            Log("VOLUME_INTERFERENCES "+count);
+            Check(count==0 && (hits==null || ((Array)hits).Length==0),"Interference detected or evaluation failed");
+        } finally { mgr.Done(); }
     }
     void MakeAssembly() {
         var d=New(Asm);
@@ -412,6 +444,12 @@ public sealed class Native {
                     Warn(page.GetName()+" potentially overlapping view outlines");
             boxes.Add(b);
             dims+=view.GetDisplayDimensionCount();
+            for(var dd=view.GetFirstDisplayDimension5();dd!=null;dd=dd.GetNext5()) {
+                Check(!dd.GetOverride(),"Overridden dimension detected");
+                var dimension=dd.GetDimension2(0);
+                Check(dimension!=null,"Dangling or unreadable dimension");
+                Log("DIM_SI "+dimension.FullName+"="+dimension.SystemValue);
+            }
             Log("VIEW "+view.GetName2()+" scale="+view.ScaleDecimal+" source="+view.GetReferencedModelName());
             view=(SwView)view.GetNextView();
         }
@@ -444,6 +482,75 @@ public sealed class Native {
         }
         drawing.ActivateSheet(active);
     }
+    Dictionary<string,int> PartsList(AssemblyDoc assembly) {
+        var rows=new Dictionary<string,int>(StringComparer.OrdinalIgnoreCase);
+        object[] list=(object[])assembly.GetComponents(true);
+        Check(list!=null,"No active top-level assembly components");
+        foreach(Component2 component in list) {
+            if(component.IsSuppressed() || component.ExcludeFromBOM)continue;
+            string key=FileKey(component);
+            rows[key]=rows.ContainsKey(key)?rows[key]+1:1;
+        }
+        Check(rows.Count>0,"No components included in BOM");
+        return rows;
+    }
+    static string FileKey(Component2 c) {
+        string path=c.GetPathName();
+        Check(!String.IsNullOrWhiteSpace(path),"Virtual or unresolved component needs a persistent part number");
+        return Path.GetFullPath(path)+"|"+c.ReferencedConfiguration;
+    }
+    void ExportTopLevel(ModelDoc2 d,string id) {
+        var rows=PartsList((AssemblyDoc)d);
+        var values=rows.OrderBy(k=>k.Key).Select(k=>new {
+            part=Path.GetFileName(k.Key.Split('|')[0]),configuration=k.Key.Split('|')[1],quantity=k.Value
+        }).ToArray();
+        string file=Path.Combine(output,id+"-native-bom.json");
+        Check(!File.Exists(file),"Would overwrite existing BOM");
+        File.WriteAllText(file,json.Serialize(values),new UTF8Encoding(false));
+        Check(json.DeserializeObject(File.ReadAllText(file))!=null,"BOM read failed");
+        Log("NATIVE_BOM "+rows.Count+" groups "+rows.Values.Sum()+" components");
+    }
+    void CheckBom(DrawingDoc dr,bool insert) {
+        var page=(SwView)dr.GetFirstView();
+        Check(page!=null,"Missing drawing sheet");
+        var front=(SwView)page.GetNextView();
+        Check(front!=null && front.ReferencedDocument!=null,"Missing source for BOM");
+        var expected=PartsList((AssemblyDoc)front.ReferencedDocument);
+        string cfg=front.ReferencedConfiguration;
+        if(insert) {
+            Check(File.Exists(job.bom_template),"Expected an approved .sldbomtbt BOM template");
+            double w=0,h=0;
+            ((Sheet)dr.GetCurrentSheet()).GetSize(ref w,ref h);
+            var inserted=front.InsertBomTable4(false,w-.012,h-.012,
+                (int)swBOMConfigurationAnchorType_e.swBOMConfigurationAnchor_TopRight,
+                (int)swBomType_e.swBomType_TopLevelOnly,cfg,job.bom_template,false,
+                (int)swNumberingType_e.swNumberingType_None,false);
+            Check(inserted!=null,"BOM insertion failed");
+            Check(((ModelDoc2)dr).ForceRebuild3(false),"BOM rebuild failed");
+        }
+        var counts=new Dictionary<string,int>(StringComparer.OrdinalIgnoreCase);
+        int tables=0;
+        for(var owner=page;owner!=null;owner=(SwView)owner.GetNextView()) {
+            for(var table=owner.GetFirstTableAnnotation();table!=null;table=table.GetNext()) {
+                if(table.Type!=(int)swTableAnnotationType_e.swTableAnnotation_BillOfMaterials)continue;
+                var bom=(BomTableAnnotation)(object)table;
+                tables++;
+                for(int n=0;n<table.RowCount;n++){
+                    object[] arr=bom.GetComponents2(n,cfg) as object[];
+                    if(arr==null)continue;
+                    foreach(Component2 c in arr){
+                        if(c==null)continue;
+                        string key=FileKey(c);
+                        counts[key]=counts.ContainsKey(key)?counts[key]+1:1;
+                    }
+                }
+            }
+        }
+        Check(tables==1 && counts.Count==expected.Count &&
+              expected.All(pair=>counts.ContainsKey(pair.Key) && counts[pair.Key]==pair.Value),
+              "BOM configuration, row components or instance quantities differ");
+        Log("BOM_TABLE_VERIFIED "+cfg+" group_count="+counts.Count+" quantity="+counts.Values.Sum());
+    }
     void MakeDrawing(string id,string path,string title,string scale) {
         var d=New(Drw);
         var dr=(DrawingDoc)d;
@@ -468,6 +575,10 @@ public sealed class Native {
             dr.InsertModelAnnotations3((int)swImportModelItemsSource_e.swImportModelItemsFromEntireModel,
                 (int)swInsertAnnotation_e.swInsertDimensionsMarkedForDrawing,true,true,false,false);
             Rebuild(d);
+        }
+        if(Kind(path)==Asm) {
+            if(!String.IsNullOrEmpty(job.bom_template))CheckBom(dr,true);
+            else Warn(id+" no BOM template supplied. Separate native BOM JSON only.");
         }
         Warn(id+" native drawing is an orthographic draft. Check view scales, dimensions, sections, title block and approvals.");
         DrawingFormats(d,id,true);
@@ -509,6 +620,12 @@ public sealed class Native {
             }
         }
         Rebuild(doc);
+        if(job.flat) {
+            Check(kind==Part,"Use a single-body sheet metal part");
+            FlatPattern(doc,id);
+            return;
+        }
+        if(kind==Asm)ExportTopLevel(doc,id);
         if(kind==Drw)DrawingFormats(doc,id,false);
         else {
             ModelFormats(doc,id);
@@ -516,11 +633,56 @@ public sealed class Native {
         }
         // Never save changes back to the source, even if a rebuild dirtied it.
     }
+    void ReadBack() {
+        Connect();
+        var docPaths=new List<string>();
+        if(String.IsNullOrEmpty(job.source)) {
+            foreach(Piece p in job.parts) paths.Add(p.id,Path.Combine(output,p.id+".SLDPRT"));
+            if(job.items.Length>0)paths.Add(job.project,Path.Combine(output,job.project+".SLDASM"));
+            docPaths.AddRange(paths.Values);
+            foreach(string id in paths.Keys)docPaths.Add(Path.Combine(output,id+".SLDDRW"));
+        } else if(job.make_drawing && Kind(job.source)!=Drw) {
+            docPaths.Add(Path.Combine(output,Path.GetFileNameWithoutExtension(job.source)+".SLDDRW"));
+        }
+        foreach(string path in docPaths) {
+            Check(File.Exists(path),"Missing saved native file "+path);
+            int err=0,warn=0,kind=Kind(path);
+            int flags=(int)(swOpenDocOptions_e.swOpenDocOptions_Silent|swOpenDocOptions_e.swOpenDocOptions_ReadOnly);
+            var d=sw.OpenDoc6(path,kind,flags,"",ref err,ref warn);
+            Check(d!=null && err==0 && Same(path,d.GetPathName()),"Could not reopen "+path+" code "+err);
+            Check((warn & ~(int)swFileLoadWarning_e.swFileLoadWarning_ReadOnly)==0,"Unresolved reopen warning "+warn);
+            Rebuild(d);
+            if(kind==Part)VerifyPart(d,job.parts.First(x=>Same(paths[x.id],path)));
+            if(kind==Asm)VerifyAssembly((AssemblyDoc)d);
+            if(kind==Drw) {
+                DrawingDoc dr=(DrawingDoc)d;
+                foreach(string page in (string[])dr.GetSheetNames()) {
+                    Check(dr.ActivateSheet(page),"Cannot select saved sheet");
+                    InspectViews(dr,true);
+                    if(!String.IsNullOrEmpty(job.bom_template) &&
+                       (String.IsNullOrEmpty(job.source) ? job.items.Length>0 &&
+                        Path.GetFileNameWithoutExtension(path)==job.project : Kind(job.source)==Asm))
+                        CheckBom(dr,false);
+                }
+            } else {
+                var mp=d.Extension.CreateMassProperty();
+                Check(mp!=null,"Cannot read native mass properties");
+                mp.UseSystemUnits=true;
+                Check(mp.Volume>0,"Invalid volume after reopening");
+                Log("MASS_PROPERTIES "+Path.GetFileName(path)+" volume_m3="+mp.Volume+
+                    " mass_kg="+mp.Mass+" density="+mp.Density+" (check material assignment)");
+            }
+            Log("REOPENED "+Path.GetFileName(path));
+        }
+    }
     void Execute() {
         Connect();
         if(!String.IsNullOrEmpty(job.source)) { ExportSource();return; }
         foreach(Piece p in job.parts)MakePart(p);
-        if(job.items.Length>0)MakeAssembly();
+        if(job.items.Length>0) {
+            MakeAssembly();
+            ExportTopLevel((ModelDoc2)sw.GetOpenDocumentByName(paths[job.project]),job.project);
+        }
         var bad=new List<string>();
         foreach(Piece p in job.parts) {
             try {MakeDrawing(p.id,paths[p.id],p.name,p.scale);}
@@ -534,16 +696,23 @@ public sealed class Native {
     }
     int Run(string[] args) {
         bool validate=args.Length==2 && args[0]=="validate";
+        bool audit=args.Length==3 && args[0]=="reopen";
         try {
-            Check(validate || (args.Length==3 && args[0]=="run"),"Use validate request.json or run request.json output");
+            Check(validate || audit || (args.Length==3 && args[0]=="run"),"Use validate request.json or run/reopen request.json output");
             job=json.Deserialize<Request>(File.ReadAllText(args[1],Encoding.UTF8));
             Validate();
             if(validate) {Log("VALIDATED_WITHOUT_COM");return 0;}
             string folder=Full(args[2]);
-            Check(!Directory.Exists(folder) && !File.Exists(folder),"Native output directory must be new");
-            Directory.CreateDirectory(folder);
-            output=folder;
-            Execute();
+            if(audit) {
+                Check(File.Exists(Path.Combine(folder,"native-report.json")) && !File.Exists(Path.Combine(folder,"reopen.json")),"Invalid reopen folder");
+                output=folder;
+                ReadBack();
+            } else {
+                Check(!Directory.Exists(folder) && !File.Exists(folder),"Native output directory must be new");
+                Directory.CreateDirectory(folder);
+                output=folder;
+                Execute();
+            }
         } catch(Exception e) {
             failure=e.GetType().Name+" "+e.Message;
             Console.Error.WriteLine(failure);
@@ -552,7 +721,7 @@ public sealed class Native {
             if(output!=null) {
                 var report=new {success=(failure==null && restored),error=failure,options_restored=restored,
                                files=written.ToArray(),log=events.ToArray(),warnings=warnings.ToArray(),pdf_pages=pdfPages};
-                File.WriteAllText(Path.Combine(output,"native-report.json"),json.Serialize(report),new UTF8Encoding(false));
+                File.WriteAllText(Path.Combine(output,audit?"reopen.json":"native-report.json"),json.Serialize(report),new UTF8Encoding(false));
             }
         }
         return failure==null && restored?0:1;

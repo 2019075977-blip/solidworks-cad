@@ -1,0 +1,19 @@
+{
+  "base":"acceptance-set.json",
+  "variants":[
+    {"id":"A","values":{"base":20,"top":12,"gap":4,"extra":2}},
+    {"id":"B","values":{"base":20,"top":12,"gap":6,"extra":2}}
+  ],
+  "equations":[["upper_z","base+gap"],["stack","upper_z+top"],["pin_length","stack+2*extra"]],
+  "bindings":{
+    "parts.0.length":"base",
+    "parts.1.length":"top",
+    "parts.2.sections.0.1":"gap",
+    "parts.3.sections.0.1":"stack",
+    "parts.4.sections.0.1":"pin_length",
+    "assembly.items.1.xyz.2":"upper_z",
+    "assembly.items.2.xyz.2":"base",
+    "assembly.items.4.z":"-extra",
+    "assembly.axial_sheet.leaders.2.2.0":"base+gap/2"
+  }
+}

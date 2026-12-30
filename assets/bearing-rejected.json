@@ -1,0 +1,13 @@
+{
+  "id": "BEARING-NG",
+  "demo": true,
+  "bearing": {
+    "kind": "ball",
+    "equivalent_N": 2100,
+    "dynamic_N": 18000,
+    "rpm": 1200,
+    "target_h": 12000,
+    "static_N": 11000,
+    "static_load_N": 2500
+  }
+}
