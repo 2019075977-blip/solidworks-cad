@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
-  "scope": "Paired local suite",
+  "version": "2.1.1",
+  "scope": "Joint acceptance. S07 skipped, native SW host unavailable.",
   "results": [
     {
       "id": "C01",

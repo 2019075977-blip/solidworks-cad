@@ -1,0 +1,135 @@
+{
+  "scope": "Compile and numeric plan validation only. No SOLIDWORKS COM or desktop session.",
+  "source_sha256": {
+    "scripts/Native.cs": "19df0e272c52f4e4668328218a1ab6c779c9a23b9fc39ad58608692b9095fd31",
+    "templates/SwApi.cs": "88cc88a812d5a98bde928536be38fadd5c827bcfd3675c930ef5745055c1cfdd",
+    "assets/family.json": "e56c959b0c996e9414194ff634f4c74d7ce3f3b73fbfee21b14a24e21fb8a8a7",
+    "assets/acceptance-set.json": "5cc0e6c8f5d09c84d4dc2dc401a95127158606bc42953f5047997fa0f9a4c27c",
+    "scripts/check_versions.py": "4e3b83a2c3397b7ee2d6d3c83269e383620b4e4bbc66cdb6659b142aad76dc6e",
+    "scripts/native.py": "9925592cbf15ef5a8164dfa74d99076635fd47c248cefa000256735f1b1bd3e4",
+    "scripts/model.py": "e06070fdba6ffa36b0fa58379645b41e8bf26b2681b6b9e1368e107bd3616205",
+    "scripts/series.py": "800e3c7019630c613867c4cf2745e8df6b0178d3c0c5d9f896ec73178926507b"
+  },
+  "releases": [
+    {
+      "year": 2025,
+      "interop_version": "33.0.0.5050",
+      "references": [
+        {
+          "file": "SolidWorks.Interop.sldworks.dll",
+          "assembly": "SolidWorks.Interop.sldworks",
+          "version": "33.0.0.5050",
+          "token": "7c4797c3e4eeac03",
+          "authenticode": "Valid",
+          "publisher": "Dassault Systemes SolidWorks Corp.",
+          "signer_thumbprint": "DCBFBB4055B20974CBADAF823B98037E985026FB",
+          "sha256": "8ce5cdbee288fdf669f1edba06c16c54f2ba25360079a1ac81a96a856b4c90e0"
+        },
+        {
+          "file": "SolidWorks.Interop.swconst.dll",
+          "assembly": "SolidWorks.Interop.swconst",
+          "version": "33.0.0.5050",
+          "token": "19f43e188e4269d8",
+          "authenticode": "Valid",
+          "publisher": "Dassault Systemes SolidWorks Corp.",
+          "signer_thumbprint": "DCBFBB4055B20974CBADAF823B98037E985026FB",
+          "sha256": "79e38ce31cdb10db06e582247dad438656bb87538f6a4f428efe9d6a70e615fc"
+        }
+      ],
+      "compiler_sha256": "aae1db57f898ca8bda18590c56f86ced6d0ead80c22033b76fdfe9119706f116",
+      "compiled_x64": {
+        "Native.cs": "42d5416ab1745095d63fb6dc7e07cfae384b36ed2e95109b666ede2e5d245f74",
+        "SwApi.cs": "bc513fd4873e6351facbf8bc67b627532214ffb84ed632348858bd48261732c4"
+      },
+      "validations": [
+        {
+          "revision": "A",
+          "volume_mm3": 659322.154634,
+          "log": [
+            "PLAN FL-101 profiles=1 volume_mm3=327102.6271",
+            "PLAN FL-102 profiles=1 volume_mm3=196261.5763",
+            "PLAN FL-103 profiles=1 volume_mm3=16876.6357",
+            "PLAN FL-104 profiles=2 volume_mm3=83184.2213",
+            "PLAN FL-105 profiles=1 volume_mm3=5982.8490",
+            "PLAN components=10",
+            "VALIDATED_WITHOUT_COM"
+          ]
+        },
+        {
+          "revision": "B",
+          "volume_mm3": 672659.28359,
+          "log": [
+            "PLAN FL-101 profiles=1 volume_mm3=327102.6271",
+            "PLAN FL-102 profiles=1 volume_mm3=196261.5763",
+            "PLAN FL-103 profiles=1 volume_mm3=25314.9536",
+            "PLAN FL-104 profiles=2 volume_mm3=86288.1776",
+            "PLAN FL-105 profiles=1 volume_mm3=6281.9915",
+            "PLAN components=10",
+            "VALIDATED_WITHOUT_COM"
+          ]
+        }
+      ],
+      "status": "COMPILED_AND_VALIDATED_WITHOUT_COM"
+    },
+    {
+      "year": 2026,
+      "interop_version": "34.1.0.140",
+      "references": [
+        {
+          "file": "SolidWorks.Interop.sldworks.dll",
+          "assembly": "SolidWorks.Interop.sldworks",
+          "version": "34.1.0.140",
+          "token": "7c4797c3e4eeac03",
+          "authenticode": "Valid",
+          "publisher": "Dassault Systemes SolidWorks Corp.",
+          "signer_thumbprint": "DCBFBB4055B20974CBADAF823B98037E985026FB",
+          "sha256": "31b7876c85d5da4287654afa49ea533c22e4cd087d88648d71f785ea04decc1e"
+        },
+        {
+          "file": "SolidWorks.Interop.swconst.dll",
+          "assembly": "SolidWorks.Interop.swconst",
+          "version": "34.1.0.140",
+          "token": "19f43e188e4269d8",
+          "authenticode": "Valid",
+          "publisher": "Dassault Systemes SolidWorks Corp.",
+          "signer_thumbprint": "DCBFBB4055B20974CBADAF823B98037E985026FB",
+          "sha256": "226ff5b76e32275d44a2731bb9229948547e72723e8cbfbadc373a60e2667865"
+        }
+      ],
+      "compiler_sha256": "aae1db57f898ca8bda18590c56f86ced6d0ead80c22033b76fdfe9119706f116",
+      "compiled_x64": {
+        "Native.cs": "ef047c57c98057e559170e0193487b26689bf9faef0f6fd5e368b86dcde519d1",
+        "SwApi.cs": "c10d783cd0b18a43e5371114adeed444fcbfbe9b17c93f57174d5c8ecad93927"
+      },
+      "validations": [
+        {
+          "revision": "A",
+          "volume_mm3": 659322.154634,
+          "log": [
+            "PLAN FL-101 profiles=1 volume_mm3=327102.6271",
+            "PLAN FL-102 profiles=1 volume_mm3=196261.5763",
+            "PLAN FL-103 profiles=1 volume_mm3=16876.6357",
+            "PLAN FL-104 profiles=2 volume_mm3=83184.2213",
+            "PLAN FL-105 profiles=1 volume_mm3=5982.8490",
+            "PLAN components=10",
+            "VALIDATED_WITHOUT_COM"
+          ]
+        },
+        {
+          "revision": "B",
+          "volume_mm3": 672659.28359,
+          "log": [
+            "PLAN FL-101 profiles=1 volume_mm3=327102.6271",
+            "PLAN FL-102 profiles=1 volume_mm3=196261.5763",
+            "PLAN FL-103 profiles=1 volume_mm3=25314.9536",
+            "PLAN FL-104 profiles=2 volume_mm3=86288.1776",
+            "PLAN FL-105 profiles=1 volume_mm3=6281.9915",
+            "PLAN components=10",
+            "VALIDATED_WITHOUT_COM"
+          ]
+        }
+      ],
+      "status": "COMPILED_AND_VALIDATED_WITHOUT_COM"
+    }
+  ]
+}

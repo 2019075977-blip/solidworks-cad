@@ -2,7 +2,7 @@
 name: solidworks-skill
 description: SOLIDWORKS 零件、装配、非标推料机、焊装夹具、伺服、选型计算书、干涉、Excel BOM 与 AutoCAD 联动出图。Use for SolidWorks modeling, assemblies, mechanical sizing and STEP/IGES/STL or SLDPRT/SLDASM/SLDDRW workflows.
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # SOLIDWORKS 建模、装配与工程图

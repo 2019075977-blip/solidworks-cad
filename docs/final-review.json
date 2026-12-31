@@ -1,10 +1,10 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "source": "AutoCAD 2019 + Open CASCADE",
   "scope": "Engineering review only / 设计评审",
-  "self_score": 86,
-  "independent": 86,
-  "original": 80,
+  "self_score": 90,
+  "independent": 90,
+  "original": 86,
   "tests": {
     "autocad": 40,
     "solidworks": 22,
@@ -198,5 +198,70 @@
       "GEOMETRY": 3,
       "INTENT": 4
     }
-  }
+  },
+  "frame_scope": {
+    "template": "C06-A2-1",
+    "profile_sha256": "6a836d22838987a5f039a20a397096d339a708375d19d3abd7e498e7db4fc365",
+    "segments": 18,
+    "cells": 12,
+    "values": {
+      "material": "材料待定",
+      "scale": "1:1",
+      "paper": "A2",
+      "title": "定位板",
+      "drawing": "C06-160",
+      "sheet": "第 1 张  共 1 张"
+    },
+    "geometry": "MATCH",
+    "authority": "REFERENCE_MATCHED_REVIEW_SIGNATURE",
+    "release": "HOLD",
+    "scope": "仅限 C06 定位板教学项目的 A2 横向图框，比例 1:1。其他图号、制造签审与变更另行确认。",
+    "approval_scope": "PROJECT_TEMPLATE_ONLY",
+    "approval_record": "C06-FRAME-20261230 项目委托人明确认可 A2 图框，由项目记录转录，未作电子签名验证。",
+    "date": "2026-12-30",
+    "source_profile_sha256": "5385697688b0b7f5ee226b3bcc08775d3c87df245639fecd42e54aeb011ffd75",
+    "drawing_id": "C06-160"
+  },
+  "operator_test": {
+    "trial": "R20-UI-20261230",
+    "control": "Operator clicked the two separate prompts in the shared API runner. Evidence is an application record, not a digital signature.",
+    "date": "2026-12-30",
+    "runner_sha256": "0721d50781118e141a6c9b9a223938862272d68c1ad0bc39b43b19a1b0db928f",
+    "sample_sha256": "f36e571538706458f52a429df346ad8c479f4e98e2cc04b21d0ce87de53f46f6",
+    "trials": [
+      {
+        "decision": "REJECTED",
+        "approved": false,
+        "plan_sha256": "c04e9f194b311fbd7d819615204406f392488201fca634d57737a98c0e61aaa6",
+        "code_sha256": "f36e571538706458f52a429df346ad8c479f4e98e2cc04b21d0ce87de53f46f6",
+        "status": "DENIED",
+        "outputs": [],
+        "replay_rejected": true,
+        "payload_log": false
+      },
+      {
+        "decision": "APPROVED",
+        "approved": true,
+        "plan_sha256": "736c47113108fd5822330ea97f3ec5e4c36942719eb731a95e6632935aceb3b4",
+        "code_sha256": "f36e571538706458f52a429df346ad8c479f4e98e2cc04b21d0ce87de53f46f6",
+        "status": "VERIFIED_FIELDS_ONLY",
+        "outputs": [
+          "circle.dxf"
+        ],
+        "replay_rejected": true,
+        "payload_log": true,
+        "sha256": "aa04f12e854aad72d5f25fd20ebac8e1011770ca5a8650112fd96711a0abeb28",
+        "center_mm": [
+          80,
+          60,
+          0
+        ],
+        "radius_mm": 20,
+        "count": 1,
+        "units": 4
+      }
+    ]
+  },
+  "rubric_sha256": "52b8415494539c72bef04135bbdbd735cdc62de9e94bf1dc70abf1fde842f37e",
+  "claim": "Local trial, teaching frame only, no manufacturing release"
 }

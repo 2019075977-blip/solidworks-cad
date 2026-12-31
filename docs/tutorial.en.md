@@ -87,3 +87,8 @@ Use the following command to rebuild the 200 × 120 × 12 mm test plate with fou
 ~~~powershell
 & $py -B scripts/sw.py build examples/LP-21.json --mode neutral --drawings off --excel -o out/lp21
 ~~~
+
+
+## v2.1.1
+
+Compare the [scorecard](scorecard.xlsx) with the [measured scope](validation.en.md). The C06-160 approval covers the A2 teaching layout only. The [two decisions](evidence/operator-trial.json) apply to separate test requests. Use the joint launcher to start a new human review trial. A close or timeout grants no consent.

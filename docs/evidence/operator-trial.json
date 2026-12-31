@@ -1,0 +1,40 @@
+{
+  "trial": "R20-UI-20261230",
+  "control": "Operator clicked the two separate prompts in the shared API runner. Evidence is an application record, not a digital signature.",
+  "date": "2026-12-30",
+  "runner_sha256": "0721d50781118e141a6c9b9a223938862272d68c1ad0bc39b43b19a1b0db928f",
+  "sample_sha256": "f36e571538706458f52a429df346ad8c479f4e98e2cc04b21d0ce87de53f46f6",
+  "trials": [
+    {
+      "decision": "REJECTED",
+      "approved": false,
+      "plan_sha256": "c04e9f194b311fbd7d819615204406f392488201fca634d57737a98c0e61aaa6",
+      "code_sha256": "f36e571538706458f52a429df346ad8c479f4e98e2cc04b21d0ce87de53f46f6",
+      "status": "DENIED",
+      "outputs": [],
+      "replay_rejected": true,
+      "payload_log": false
+    },
+    {
+      "decision": "APPROVED",
+      "approved": true,
+      "plan_sha256": "736c47113108fd5822330ea97f3ec5e4c36942719eb731a95e6632935aceb3b4",
+      "code_sha256": "f36e571538706458f52a429df346ad8c479f4e98e2cc04b21d0ce87de53f46f6",
+      "status": "VERIFIED_FIELDS_ONLY",
+      "outputs": [
+        "circle.dxf"
+      ],
+      "replay_rejected": true,
+      "payload_log": true,
+      "sha256": "aa04f12e854aad72d5f25fd20ebac8e1011770ca5a8650112fd96711a0abeb28",
+      "center_mm": [
+        80,
+        60,
+        0
+      ],
+      "radius_mm": 20,
+      "count": 1,
+      "units": 4
+    }
+  ]
+}

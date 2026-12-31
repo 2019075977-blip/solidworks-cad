@@ -1,0 +1,23 @@
+{
+  "template": "C06-A2-1",
+  "profile_sha256": "6a836d22838987a5f039a20a397096d339a708375d19d3abd7e498e7db4fc365",
+  "segments": 18,
+  "cells": 12,
+  "values": {
+    "material": "材料待定",
+    "scale": "1:1",
+    "paper": "A2",
+    "title": "定位板",
+    "drawing": "C06-160",
+    "sheet": "第 1 张  共 1 张"
+  },
+  "geometry": "MATCH",
+  "authority": "REFERENCE_MATCHED_REVIEW_SIGNATURE",
+  "release": "HOLD",
+  "scope": "仅限 C06 定位板教学项目的 A2 横向图框，比例 1:1。其他图号、制造签审与变更另行确认。",
+  "approval_scope": "PROJECT_TEMPLATE_ONLY",
+  "approval_record": "C06-FRAME-20261230 项目委托人明确认可 A2 图框，由项目记录转录，未作电子签名验证。",
+  "date": "2026-12-30",
+  "source_profile_sha256": "5385697688b0b7f5ee226b3bcc08775d3c87df245639fecd42e54aeb011ffd75",
+  "drawing_id": "C06-160"
+}

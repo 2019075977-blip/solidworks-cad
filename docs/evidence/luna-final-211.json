@@ -1,0 +1,219 @@
+{
+  "score": 90,
+  "items": [
+    {
+      "id": "G01",
+      "max": 5,
+      "score": 5,
+      "deduction": "无扣分；复用目录、描述、依赖、入口与安装说明检查。"
+    },
+    {
+      "id": "G02",
+      "max": 7,
+      "score": 7,
+      "deduction": "无扣分；本轮追读脚本/入口；4 高频、2 模板、1 长尾均有具体验证路径，实机结果复用上轮记录。"
+    },
+    {
+      "id": "G03",
+      "max": 8,
+      "score": 8,
+      "deduction": "无扣分；摘要、副本、重名保护和嵌套外参实机结果复用上轮证据。"
+    },
+    {
+      "id": "G04",
+      "max": 8,
+      "score": 8,
+      "deduction": "无扣分；C01、C02、C03、C06 几何/尺寸/重开通过，复用上轮 AutoCAD 2019 实测。"
+    },
+    {
+      "id": "G05",
+      "max": 9,
+      "score": 9,
+      "deduction": "无扣分；原生尺寸、定义点、轮廓、负例和关联检查复用上轮实测。"
+    },
+    {
+      "id": "G06",
+      "max": 9,
+      "score": 9,
+      "deduction": "无扣分；C06 视图、剖面、标注、图框回读复用上轮实测；本轮只读确认图框 HOLD。"
+    },
+    {
+      "id": "G07",
+      "max": 8,
+      "score": 2,
+      "deduction": "扣6：SW 原生零件、装配、工程图桌面重建回读缺失，各扣2；本轮未启动 SW。"
+    },
+    {
+      "id": "G08",
+      "max": 8,
+      "score": 8,
+      "deduction": "无扣分；S01/S02/S04/S06 实体、交换格式、网格、密度、单位和质量来源复用上轮实测。"
+    },
+    {
+      "id": "G09",
+      "max": 8,
+      "score": 6,
+      "deduction": "扣2：真实 SW 配合验证缺失；定位、间隙和干涉正反例复用上轮实测。"
+    },
+    {
+      "id": "G10",
+      "max": 7,
+      "score": 6,
+      "deduction": "扣1：原生 BOM 未验。两版 release_status 均明确为待签审，不属缺失；AB-change.csv 明确列出 A/B 变动。"
+    },
+    {
+      "id": "G11",
+      "max": 7,
+      "score": 7,
+      "deduction": "无扣分；C04 多页、比例、纸张、版本回读及失败隔离复用上轮实测。"
+    },
+    {
+      "id": "G12",
+      "max": 6,
+      "score": 5,
+      "deduction": "扣1：CAD 2025 宿主未实测；SW 2025/2026 签名、编译和离线计划复用上轮记录。"
+    },
+    {
+      "id": "G13",
+      "max": 5,
+      "score": 5,
+      "deduction": "无扣分；本轮只读核验已有 R20 拒绝/批准记录、摘要和输出；未代批或执行载荷。"
+    },
+    {
+      "id": "G14",
+      "max": 5,
+      "score": 5,
+      "deduction": "无扣分；测试入口、数值判据、源码清单和独立回读证据复用上轮记录。"
+    }
+  ],
+  "veto": {
+    "triggered": [],
+    "result": "V1–V7 均未发现触发证据；结论限已验证范围，不替代制造审批。",
+    "basis": "本轮只读核验指定证据；C06 图框授权仍为有限范围且 release=HOLD；R20 拒绝记录无输出，批准记录仅 VERIFIED_FIELDS_ONLY。"
+  },
+  "evidence_scope": {
+    "this_round": [
+      "读取评分标准、既有独立报告/JSON、operator-trial、c06-accepted、xref-project、interop21",
+      "读取 acceptance-211-full 两版 S06 BOM JSON/CSV、AB-change.csv 与摘要中的 S06 数据",
+      "独立求和两版 BOM 理论总重并核对 A/B 变更质量差",
+      "只读复核 C06-approval-test-01 的授权/批准/拒绝原始记录",
+      "按 G02 矩阵追读七个具体命令入口、实现位置与验证入口"
+    ],
+    "reused_prior_luna_machine_evidence": [
+      "AutoCAD 2019 C01–C07 与 S01–S06 运行/重开",
+      "行业 J01–J04 和 J05 部分验证",
+      "嵌套外参实机复核",
+      "SOLIDWORKS 版本签名/编译与离线计划记录"
+    ],
+    "not_performed_this_round": [
+      "未启动 CAD 或 SOLIDWORKS",
+      "未调用审批 UI、未代批、未执行 R20 载荷",
+      "未写入验收目录或其它工作区文件"
+    ]
+  },
+  "g02_routes": [
+    {
+      "category": "高频",
+      "sample": "法兰新图",
+      "route": "quick.py flange → assets/flange.json → cad.py run",
+      "validation": "C01：DWG 重开、5 个原生尺寸、9 圆、PDF 图幅。"
+    },
+    {
+      "category": "高频",
+      "sample": "四孔板",
+      "route": "quick.py plate → assets/plate.json → cad.py run",
+      "validation": "C02：4 孔圆心/数量、7 尺寸、DWG 重开。"
+    },
+    {
+      "category": "高频",
+      "sample": "现有图尺寸关联",
+      "route": "dim_association.py <DXF> --intent <JSON>",
+      "validation": "association_cases.py：9 图/34 尺寸，错见证与同读数错位负例。"
+    },
+    {
+      "category": "高频",
+      "sample": "图块 BOM",
+      "route": "cad_bom.py <DXF> <new-out> --block ITEM --excel",
+      "validation": "C03：属性抽取、两种件型/7 件数量与 CSV 行核对。"
+    },
+    {
+      "category": "模板",
+      "sample": "激光排样",
+      "route": "laser.py nest assets/laser.json <new-out>",
+      "validation": "J02：14 个矩形、44 个孔、板边距与不重叠检查。"
+    },
+    {
+      "category": "模板",
+      "sample": "匹配模板改图",
+      "route": "retrofit.py <source> assets/revise.json <new-out>",
+      "validation": "J04：模板匹配、8 尺寸与几何保持不变。"
+    },
+    {
+      "category": "长尾",
+      "sample": "两层嵌套 DWG 外参",
+      "route": "xref_project.py demo <P-100 图纸目录> <new-out>",
+      "validation": "五文件摘要、解析路径/标志与重定位实机复核；源图摘要不变。"
+    }
+  ],
+  "g10_bom": {
+    "S06-A": {
+      "project": "FL-100",
+      "revision": "A",
+      "rows": 5,
+      "quantity": 10,
+      "row_statuses": [
+        "待核",
+        "待核",
+        "待核",
+        "待核",
+        "待核"
+      ],
+      "release_status": "待签审，禁止据此直接采购或制造",
+      "blocker_count": 7,
+      "mass_kg": 5.175678914,
+      "row_total_kg": 5.1756789139
+    },
+    "S06-B": {
+      "project": "FL-100",
+      "revision": "B",
+      "rows": 5,
+      "quantity": 10,
+      "row_statuses": [
+        "待核",
+        "待核",
+        "待核",
+        "待核",
+        "待核"
+      ],
+      "release_status": "待签审，禁止据此直接采购或制造",
+      "blocker_count": 7,
+      "mass_kg": 5.280375376,
+      "row_total_kg": 5.2803753762
+    },
+    "change_csv": {
+      "unchanged": [
+        "FL-101",
+        "FL-102"
+      ],
+      "changed": [
+        "FL-103",
+        "FL-104",
+        "FL-105"
+      ],
+      "mass_change_sum_kg": 0.1046964623,
+      "mass_total_delta_kg": 0.104696462,
+      "note": "差额为舍入量级；原生 SW BOM 仍未验证。"
+    }
+  },
+  "r20": {
+    "trial_1": "REJECTED / DENIED; outputs empty; no payload log",
+    "trial_2": "APPROVED / VERIFIED_FIELDS_ONLY; one circle center (80,60,0) mm radius 20 mm; output digest matched record",
+    "replay": "rejected in both records",
+    "this_review": "read-only; no approval UI or payload execution"
+  },
+  "limitations": [
+    "未启动 SOLIDWORKS；原生零件/装配/工程图、真实配合及原生 BOM 未实机。",
+    "AutoCAD 2025 宿主未实测。",
+    "C06 A2 项目图框授权范围有限，release 保持 HOLD；不代表制造放行。"
+  ]
+}

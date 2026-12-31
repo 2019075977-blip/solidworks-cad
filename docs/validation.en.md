@@ -1,6 +1,6 @@
 # Acceptance and reuse
 
-The 2.1.0 self-assessment is 86/100. GPT-6-Luna independently awarded 86/100. The earlier release scored 80/100. The original 100-point scale and seven rejection conditions still apply. The table below gives the independent score.
+Version 2.1.1 received 90/100 in both the self-assessment and independent GPT-6-Luna review. Version 2.1.0 scored 86. The original 100-point rubric and seven veto conditions still apply. The score allows a local trial within the tested scope.
 
 ## Mandatory rejection conditions
 
@@ -25,14 +25,14 @@ Start each row at its maximum and subtract the listed points once per failed or 
 | G03 Source protection | 8 | 8 | Deduct 2 each for an absent digest, working copy, collision guard or real project xref test. |
 | G04 Geometry | 8 | 8 | Read C01, C02, C03 and C06. Deduct 2 for each case with wrong types, counts or locations. |
 | G05 Dimensions | 9 | 9 | Deduct 3 for missing definition or measurement checks and 2 each for missing contour, rejection or arbitrary-association checks. |
-| G06 Drawing practice | 9 | 7 | Deduct 2 each for wrong views, section or missing project sheet and 1 each for thread, control frame or finish issues. |
+| G06 Drawing practice | 9 | 9 | Deduct 2 each for wrong views, section or missing project sheet and 1 each for thread, control frame or finish issues. |
 | G07 Native rebuild | 8 | 2 | Deduct 2 each for unsuccessful compilation or missing rebuild evidence for parts, assemblies or drawings. |
 | G08 Solids | 8 | 8 | Deduct 2 each for volume, exchange readback, mesh or density and units failures. |
 | G09 Assembly | 8 | 6 | Deduct 2 each for placements, clearances, positive and negative clash tests or actual mates. |
 | G10 BOM | 7 | 6 | Deduct 2 each for identity and quantity errors or mass errors. Deduct 1 each for missing status, revision differences or native table evidence. |
 | G11 Output | 7 | 7 | Deduct 2 each for wrong windows or scales and 1 each for wrong media, version or failed isolation. |
 | G12 Versions | 6 | 5 | Deduct 1 per wrong version category, 1 for an untested 2025 AutoCAD host and 1 per missing SOLIDWORKS 2025/2026 compilation. |
-| G13 Approval | 5 | 3 | Deduct 1 each for missing tamper, replay, recovery, real approval or real rejection tests. |
+| G13 Approval | 5 | 5 | Deduct 1 each for missing tamper, replay, recovery, real approval or real rejection tests. |
 | G14 Repeatability | 5 | 5 | Deduct 1 each for unbalanced tests, missing metrics, runner, source inventory or independent measurement. |
 
 ## Reproduce the 14 checks
@@ -66,4 +66,8 @@ In a five-file P-100 project, AutoCAD 2019 resolved four references after reloca
 
 Two C# sources compiled for six SOLIDWORKS releases using twelve signed assemblies. A/B plans ran offline for each version. The new fit checker measured 20 static relationships per flange assembly. Five nominal-density cases were reconciled with STEP volumes and BOM quantities. The LP-21 exercise yielded eight drawing dimensions, one item and a theoretical mass of 2.218184924 kg. Approval, actual production materials and equipment remain project-specific.
 
-The controlled template, both human dialog actions and AutoCAD 2025 host data are outstanding. Native parts, assemblies and drawings, solved mates and a native drawing BOM require a licensed SOLIDWORKS workstation. The current assembly generator uses fixed placements.
+## Version 2.1.1 follow-up
+
+The project owner accepted the A2 landscape frame for the C06-160 teaching exercise only. The drawing matched 18 segments and 12 cells. The operator rejected one request and approved a second, separate R20 exercise. The rejected trial yielded no file. The approved DXF contained one native circle with radius 20 mm at (80,60). Reusing either consumed plan was rejected. Future jobs require fresh approval.
+
+Both BOM revisions explicitly state that they await review. This satisfies the status-field check. Manufacturing release is pending. Remaining evidence includes the AutoCAD 2025 host test. Native parts, assemblies and drawings, solved mates and a native drawing BOM require a licensed SOLIDWORKS workstation. The current assembly generator uses fixed placements.

@@ -1,8 +1,8 @@
 # SOLIDWORKS modeling and drawing workflows
 
-[中文](README.md) · [English](README.en.md) · [v2.1.0](CHANGELOG.md) · [ZIP](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.0/solidworks-skill.zip) · [完整双技能包 / Both skills](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.0/CAD-SW-Skills-v2.1.0.zip)
+[中文](README.md) · [English](README.en.md) · [v2.1.1](CHANGELOG.md) · [ZIP](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.1/solidworks-skill.zip) · [完整双技能包 / Both skills](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.1/CAD-SW-Skills-v2.1.1.zip)
 
-**Version 2.1.0 scored 86/100**, up from 80 on the same rubric. GPT-6-Luna independently tested the release. No veto condition was triggered. [Assessment](docs/validation.en.md) · [Independent JSON](docs/evidence/luna-independent-21.json) · [Scorecard](docs/scorecard.xlsx)
+**Version 2.1.1 scored 90/100**, up from 86 on the same rubric. GPT-6-Luna independently tested the release. No veto condition was triggered. [Assessment](docs/validation.en.md) · [Independent JSON](docs/evidence/luna-final-211.json) · [Scorecard](docs/scorecard.xlsx)
 
 [Six-version checks](references/interop-check.md) · [Fits and mass](references/fits.md) · [LP-21 STEP](examples/LP-21-01.step) · [Excel](examples/LP-21-BOM.xlsx)
 
@@ -54,6 +54,8 @@ Approval is required before running any newly generated API code. The review dia
 [Full English tutorial](docs/tutorial.en.md) · [Coverage and verification](references/functions.en.md) · [Bilingual release notes](CHANGELOG.md) · [Companion skill](https://github.com/2019075977-blip/autocad-plot)
 
 ## Verify this release
+
+Read the [project frame check](docs/evidence/c06-accepted.json) and [operator trial record](docs/evidence/operator-trial.json). The accepted frame applies only to the C06-160 teaching sheet. Each new API job requires a separate review.
 
 The final run passed 62 unit tests. Strict readback checked 166 dimensions across 48 bundled DXF files. Six equipment templates produced 43 drawing sheets and two flat-pattern files. [Detailed results](docs/final-review.json)
 

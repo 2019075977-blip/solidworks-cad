@@ -32,3 +32,10 @@
 审阅界面须本人操作，分别记录 APPROVED、REJECTED、CLOSED 或 TIMED_OUT。仅 APPROVED 可进入执行。计划过期、工作目录变化、代码或备份改变时重新核对现场。attempt.json 用独占方式记录一次性决定，result.json 保存输出摘要和失败快照。拒绝、关闭、超时均不得重放。
 
 联合包中的 tools/approval_trial.py 仅用于本人同意参与时的两轮实点测试。第一轮手动拒绝，第二轮重新审阅画一个 R20 圆的固定代码并自行决定。只有发生真实点击、输出实测和回读均正确时才能作为评分证据。
+
+
+### 2.1.1 所记录的授权范围
+
+共享审批执行器已做一次独立的拒绝和一次主动批准。第二轮的固定示例只在全新目录创建一个 R20 的圆。历史操作只用于验收这个版本，不能授权其他任务或未来运行。
+
+The operator rejected one run and approved a separate single-circle test. Each future job requires its own review and decision.

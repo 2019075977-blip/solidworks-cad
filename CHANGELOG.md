@@ -1,5 +1,23 @@
 # 更新日志 / Changelog
 
+## v2.1.1
+
+### 中文
+
+- 原表独立复核从 86 分提高到 90 分，7 条否决项均未触发。AutoCAD 2019 联合实测 13 项通过，S07 因缺 SOLIDWORKS 主程序跳过。
+- C06-160 教学项目 A2 横向图框获得项目委托人认可。校核了 18 条线、12 个字段及配置摘要。范围限该图号和 1:1 模板。
+- 审批练习的第一份计划由本人拒绝，输出为空。第二份计划单独批准，重开 DXF 后核实有一个 R20 圆。两份一次性计划均拦截重放。
+- 仍需 SOLIDWORKS 原生文档、配合和 BOM 的工作站验证，以及 AutoCAD 2025 实测。样件维持待审状态，后续扩展代码需分别审批。
+
+### English
+
+- The independent result rose from 86 to 90 on the original rubric. All seven veto checks were clear. The AutoCAD 2019 run passed 13 cases. S07 requires a licensed SOLIDWORKS host.
+- The project owner accepted the A2 landscape title frame for the C06-160 teaching exercise at 1:1. We checked 18 segments, 12 cells and the profile digest.
+- The operator rejected the first exercise and approved a second request. The first produced no files. The second yielded one verified R20 circle. Both consumed plans rejected replay.
+- SOLIDWORKS native documents, solved mates, drawing BOM and AutoCAD 2025 host operation remain pending. Engineering release is on hold. Each new extension requires its own decision.
+
+[中文教程](https://github.com/2019075977-blip/solidworks-cad/blob/v2.1.1/docs/tutorial.md) · [English guide](https://github.com/2019075977-blip/solidworks-cad/blob/v2.1.1/docs/tutorial.en.md) · [Luna 独立复核](https://github.com/2019075977-blip/solidworks-cad/blob/v2.1.1/docs/evidence/luna-final-211.md) · [Review](https://github.com/2019075977-blip/solidworks-cad/blob/v2.1.1/docs/validation.en.md)
+
 ## v2.1.0　2026-12-30
 
 ### 中文

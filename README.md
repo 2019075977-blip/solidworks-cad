@@ -1,8 +1,8 @@
 # SOLIDWORKS 机械建模与出图
 
-[中文](README.md) · [English](README.en.md) · [v2.1.0](CHANGELOG.md) · [ZIP](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.0/solidworks-skill.zip) · [完整双技能包 / Both skills](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.0/CAD-SW-Skills-v2.1.0.zip)
+[中文](README.md) · [English](README.en.md) · [v2.1.1](CHANGELOG.md) · [ZIP](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.1/solidworks-skill.zip) · [完整双技能包 / Both skills](https://github.com/2019075977-blip/solidworks-cad/releases/download/v2.1.1/CAD-SW-Skills-v2.1.1.zip)
 
-**v2.1.0 实测 86/100**，上版 80 分。GPT‑6‑Luna 按原表独立复测，7 条否决项均未触发。[逐项复核](docs/review.zh.md) · [独立实测](docs/evidence/luna-independent-21.md) · [Excel 复评分表](docs/scorecard.xlsx)
+**v2.1.1 实测 90/100**，上版 86 分。GPT‑6‑Luna 按原表独立复测，7 条否决项均未触发。[逐项复核](docs/review.zh.md) · [独立实测](docs/evidence/luna-final-211.md) · [Excel 复评分表](docs/scorecard.xlsx)
 
 [六版编译](references/interop-check.md) · [实测配合与质量](references/fits.md) · [新题 STEP](examples/LP-21-01.step) · [Excel](examples/LP-21-BOM.xlsx)
 
@@ -60,6 +60,8 @@ Agent 生成的扩展代码先建立备份和工作副本，由本人审阅批�
 [中文教程](docs/tutorial.md) · [English tutorial](docs/tutorial.en.md) · [固定命令](references/quickstart.md) · [功能矩阵](references/functions.md) · [工程任务](references/engineering.md) · [BOM](references/bom.md) · [版本](references/versions.md) · [配套技能](https://github.com/2019075977-blip/autocad-plot)
 
 ## 如何复核这一版
+
+新增 [C06 教学图框核验](docs/evidence/c06-accepted.json) 和 [两轮人工决定记录](docs/evidence/operator-trial.json)。教学样图仍待工程签审。审批只对本次样例有效。
 
 两套技能的 62 项单元测试均通过。48 份样图共核对 166 个直接尺寸。六类非标模板共出 43 张配套图，另有两份展开文件。[逐项复测记录](docs/final-review.json)
 
